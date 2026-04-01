@@ -1,66 +1,1056 @@
 {
   "tags": [
-    { "id": "1", "name": "Frontend" },
-    { "id": "2", "name": "Backend" },
-    { "id": "3", "name": "Bug" },
-    { "id": "4", "name": "Feature" },
-    { "id": "5", "name": "Refactor" },
-    { "id": "6", "name": "Testing" },
-    { "id": "7", "name": "Docs" },
-    { "id": "8", "name": "DevOps" },
-    { "id": "9", "name": "UX" },
-    { "id": "10", "name": "Research" }
+    {
+      "id": "1",
+      "name": "Frontend"
+    },
+    {
+      "id": "2",
+      "name": "Backend"
+    },
+    {
+      "id": "3",
+      "name": "Bug"
+    },
+    {
+      "id": "4",
+      "name": "Feature"
+    },
+    {
+      "id": "5",
+      "name": "Refactor"
+    },
+    {
+      "id": "6",
+      "name": "Testing"
+    },
+    {
+      "id": "7",
+      "name": "Docs"
+    },
+    {
+      "id": "8",
+      "name": "DevOps"
+    },
+    {
+      "id": "9",
+      "name": "UX"
+    },
+    {
+      "id": "10",
+      "name": "Research"
+    }
   ],
   "tasks": [
-    { "id": "1", "title": "Design login page layout", "description": "Prepare responsive structure for the login screen.", "status": "todo", "priority": "high", "deadline": "2026-03-28", "tags": ["1", "4", "9"], "createdAt": "2026-03-01T09:00:00.000Z", "updatedAt": "2026-03-01T09:00:00.000Z" },
-    { "id": "2", "title": "Implement JWT refresh flow", "description": "Add token refresh endpoint integration.", "status": "inProgress", "priority": "high", "deadline": "2026-03-30", "tags": ["2", "4"], "createdAt": "2026-03-01T10:00:00.000Z", "updatedAt": "2026-03-10T08:30:00.000Z" },
-    { "id": "3", "title": "Fix profile avatar upload error", "description": "Investigate 413 response for large files.", "status": "inProgress", "priority": "medium", "deadline": "2026-04-01", "tags": ["2", "3"], "createdAt": "2026-03-02T08:20:00.000Z", "updatedAt": "2026-03-12T12:15:00.000Z" },
-    { "id": "4", "title": "Add forgot password form", "description": "Create UI and validation for reset request.", "status": "todo", "priority": "medium", "deadline": "2026-04-06", "tags": ["1", "4", "9"], "createdAt": "2026-03-02T10:10:00.000Z", "updatedAt": "2026-03-02T10:10:00.000Z" },
-    { "id": "5", "title": "Refactor auth middleware", "description": "Split middleware by domain responsibilities.", "status": "inProgress", "priority": "high", "deadline": "2026-04-08", "tags": ["2", "5"], "createdAt": "2026-03-03T09:30:00.000Z", "updatedAt": "2026-03-14T09:05:00.000Z" },
-    { "id": "6", "title": "Write unit tests for auth hooks", "description": "Cover success and error branches.", "status": "todo", "priority": "medium", "deadline": "2026-04-10", "tags": ["1", "6"], "createdAt": "2026-03-03T11:45:00.000Z", "updatedAt": "2026-03-03T11:45:00.000Z" },
-    { "id": "7", "title": "Document API authentication", "description": "Add examples for token exchange.", "status": "done", "priority": "low", "deadline": "2026-03-22", "tags": ["7", "2"], "createdAt": "2026-03-04T08:05:00.000Z", "updatedAt": "2026-03-18T16:30:00.000Z" },
-    { "id": "8", "title": "Configure CI lint pipeline", "description": "Run lint and typecheck on pull requests.", "status": "inProgress", "priority": "medium", "deadline": "2026-03-31", "tags": ["8", "6"], "createdAt": "2026-03-04T12:00:00.000Z", "updatedAt": "2026-03-19T07:50:00.000Z" },
-    { "id": "9", "title": "Research accessibility audit tools", "description": "Compare axe-core and lighthouse workflows.", "status": "todo", "priority": "low", "deadline": "2026-04-14", "tags": ["10", "9"], "createdAt": "2026-03-05T09:15:00.000Z", "updatedAt": "2026-03-05T09:15:00.000Z" },
-    { "id": "10", "title": "Create onboarding checklist", "description": "Prepare first-week tasks for new developers.", "status": "done", "priority": "low", "deadline": "2026-03-25", "tags": ["7", "4"], "createdAt": "2026-03-05T13:40:00.000Z", "updatedAt": "2026-03-21T10:20:00.000Z" },
-    { "id": "11", "title": "Build dashboard summary cards", "description": "Show totals for active and completed tasks.", "status": "inProgress", "priority": "high", "deadline": "2026-03-31", "tags": ["1", "4"], "createdAt": "2026-03-06T08:50:00.000Z", "updatedAt": "2026-03-22T09:10:00.000Z" },
-    { "id": "12", "title": "Optimize task list query", "description": "Reduce N+1 calls on details fetch.", "status": "todo", "priority": "high", "deadline": "2026-04-18", "tags": ["2", "5"], "createdAt": "2026-03-06T11:20:00.000Z", "updatedAt": "2026-03-06T11:20:00.000Z" },
-    { "id": "13", "title": "Fix sorting by deadline bug", "description": "Correct comparator for date strings.", "status": "done", "priority": "medium", "deadline": "2026-03-24", "tags": ["3", "1"], "createdAt": "2026-03-07T09:00:00.000Z", "updatedAt": "2026-03-23T15:25:00.000Z" },
-    { "id": "14", "title": "Add task duplication feature", "description": "Allow cloning with edited title.", "status": "todo", "priority": "medium", "deadline": "2026-04-19", "tags": ["4", "1"], "createdAt": "2026-03-07T14:35:00.000Z", "updatedAt": "2026-03-07T14:35:00.000Z" },
-    { "id": "15", "title": "Refactor task card component", "description": "Split visual and container logic.", "status": "inProgress", "priority": "medium", "deadline": "2026-04-20", "tags": ["5", "1"], "createdAt": "2026-03-08T08:40:00.000Z", "updatedAt": "2026-03-24T11:45:00.000Z" },
-    { "id": "16", "title": "Write integration tests for filters", "description": "Cover status, priority, and tag filters.", "status": "todo", "priority": "medium", "deadline": "2026-04-21", "tags": ["6", "1"], "createdAt": "2026-03-08T12:10:00.000Z", "updatedAt": "2026-03-08T12:10:00.000Z" },
-    { "id": "17", "title": "Update project README setup", "description": "Describe local run with JSON Server.", "status": "done", "priority": "low", "deadline": "2026-03-28", "tags": ["7", "8"], "createdAt": "2026-03-09T10:05:00.000Z", "updatedAt": "2026-03-26T13:00:00.000Z" },
-    { "id": "18", "title": "Create staging deployment script", "description": "Add one-command deploy for staging.", "status": "inProgress", "priority": "high", "deadline": "2026-04-22", "tags": ["8", "2"], "createdAt": "2026-03-09T15:30:00.000Z", "updatedAt": "2026-03-27T08:15:00.000Z" },
-    { "id": "19", "title": "Research state normalization", "description": "Evaluate keeping tags by id dictionary.", "status": "todo", "priority": "low", "deadline": "2026-04-23", "tags": ["10", "5"], "createdAt": "2026-03-10T09:25:00.000Z", "updatedAt": "2026-03-10T09:25:00.000Z" },
-    { "id": "20", "title": "Improve empty state copy", "description": "Make messaging clearer for first-time users.", "status": "done", "priority": "low", "deadline": "2026-03-29", "tags": ["9", "7"], "createdAt": "2026-03-10T13:20:00.000Z", "updatedAt": "2026-03-28T09:40:00.000Z" },
-    { "id": "21", "title": "Implement keyboard shortcuts", "description": "Support quick add and quick search.", "status": "inProgress", "priority": "medium", "deadline": "2026-04-01", "tags": ["1", "9"], "createdAt": "2026-03-11T08:55:00.000Z", "updatedAt": "2026-03-28T16:20:00.000Z" },
-    { "id": "22", "title": "Add rate limiting to API", "description": "Protect task endpoints from abuse.", "status": "todo", "priority": "high", "deadline": "2026-04-25", "tags": ["2", "8"], "createdAt": "2026-03-11T11:00:00.000Z", "updatedAt": "2026-03-11T11:00:00.000Z" },
-    { "id": "23", "title": "Fix duplicate tag selection issue", "description": "Prevent duplicate values in autocomplete.", "status": "done", "priority": "medium", "deadline": "2026-03-30", "tags": ["3", "1", "9"], "createdAt": "2026-03-12T09:35:00.000Z", "updatedAt": "2026-03-29T10:30:00.000Z" },
-    { "id": "24", "title": "Create bulk edit for tasks", "description": "Enable changing status for selected items.", "status": "todo", "priority": "high", "deadline": "2026-04-26", "tags": ["4", "1"], "createdAt": "2026-03-12T14:45:00.000Z", "updatedAt": "2026-03-12T14:45:00.000Z" },
-    { "id": "25", "title": "Refactor API error handler", "description": "Standardize shape for client errors.", "status": "inProgress", "priority": "high", "deadline": "2026-04-27", "tags": ["5", "2"], "createdAt": "2026-03-13T08:15:00.000Z", "updatedAt": "2026-03-29T15:10:00.000Z" },
-    { "id": "26", "title": "Add component snapshot tests", "description": "Lock stable rendering of task cards.", "status": "todo", "priority": "low", "deadline": "2026-04-28", "tags": ["6", "1"], "createdAt": "2026-03-13T12:40:00.000Z", "updatedAt": "2026-03-13T12:40:00.000Z" },
-    { "id": "27", "title": "Write docs for contribution flow", "description": "Describe branches, checks, and reviews.", "status": "done", "priority": "low", "deadline": "2026-03-31", "tags": ["7", "8"], "createdAt": "2026-03-14T09:05:00.000Z", "updatedAt": "2026-03-30T11:55:00.000Z" },
-    { "id": "28", "title": "Add Dockerfile for frontend", "description": "Package app for repeatable deployment.", "status": "inProgress", "priority": "medium", "deadline": "2026-04-29", "tags": ["8", "1"], "createdAt": "2026-03-14T15:20:00.000Z", "updatedAt": "2026-03-30T17:05:00.000Z" },
-    { "id": "29", "title": "Research pagination strategies", "description": "Compare offset and cursor implementation.", "status": "todo", "priority": "medium", "deadline": "2026-04-30", "tags": ["10", "2"], "createdAt": "2026-03-15T10:00:00.000Z", "updatedAt": "2026-03-15T10:00:00.000Z" },
-    { "id": "30", "title": "Improve color contrast in badges", "description": "Update status palette for accessibility.", "status": "done", "priority": "medium", "deadline": "2026-04-01", "tags": ["9", "3"], "createdAt": "2026-03-15T13:30:00.000Z", "updatedAt": "2026-03-31T09:20:00.000Z" },
-    { "id": "31", "title": "Implement calendar view toggle", "description": "Display tasks grouped by due date.", "status": "inProgress", "priority": "high", "deadline": "2026-05-02", "tags": ["1", "4"], "createdAt": "2026-03-16T08:25:00.000Z", "updatedAt": "2026-03-31T12:00:00.000Z" },
-    { "id": "32", "title": "Add backend health endpoint", "description": "Return dependencies and uptime info.", "status": "todo", "priority": "medium", "deadline": "2026-05-03", "tags": ["2", "8"], "createdAt": "2026-03-16T11:50:00.000Z", "updatedAt": "2026-03-16T11:50:00.000Z" },
-    { "id": "33", "title": "Fix stale cache after task update", "description": "Invalidate related list and detail queries.", "status": "done", "priority": "high", "deadline": "2026-04-02", "tags": ["3", "2"], "createdAt": "2026-03-17T09:40:00.000Z", "updatedAt": "2026-03-31T14:45:00.000Z" },
-    { "id": "34", "title": "Create recurring task prototype", "description": "Draft weekly recurrence rules.", "status": "todo", "priority": "low", "deadline": "2026-05-04", "tags": ["4", "10"], "createdAt": "2026-03-17T14:10:00.000Z", "updatedAt": "2026-03-17T14:10:00.000Z" },
-    { "id": "35", "title": "Refactor date utility helpers", "description": "Unify timezone handling in one module.", "status": "inProgress", "priority": "medium", "deadline": "2026-05-05", "tags": ["5", "1"], "createdAt": "2026-03-18T08:30:00.000Z", "updatedAt": "2026-03-31T16:05:00.000Z" },
-    { "id": "36", "title": "Add e2e tests for CRUD flow", "description": "Cover create, edit, status patch, delete.", "status": "todo", "priority": "high", "deadline": "2026-05-06", "tags": ["6", "4"], "createdAt": "2026-03-18T12:25:00.000Z", "updatedAt": "2026-03-18T12:25:00.000Z" },
-    { "id": "37", "title": "Document API pagination contract", "description": "Explain limit, page, and total fields.", "status": "done", "priority": "low", "deadline": "2026-04-03", "tags": ["7", "2"], "createdAt": "2026-03-19T09:10:00.000Z", "updatedAt": "2026-04-01T08:35:00.000Z" },
-    { "id": "38", "title": "Automate release notes generation", "description": "Create changelog from conventional commits.", "status": "inProgress", "priority": "medium", "deadline": "2026-05-07", "tags": ["8", "7"], "createdAt": "2026-03-19T15:00:00.000Z", "updatedAt": "2026-04-01T13:10:00.000Z" },
-    { "id": "39", "title": "Research offline-first behavior", "description": "Evaluate cache persistence approach.", "status": "todo", "priority": "low", "deadline": "2026-05-08", "tags": ["10", "1"], "createdAt": "2026-03-20T10:30:00.000Z", "updatedAt": "2026-03-20T10:30:00.000Z" },
-    { "id": "40", "title": "Improve drag and drop affordance", "description": "Add clearer visual drop indicators.", "status": "done", "priority": "medium", "deadline": "2026-04-04", "tags": ["9", "4"], "createdAt": "2026-03-20T13:45:00.000Z", "updatedAt": "2026-04-01T17:20:00.000Z" },
-    { "id": "41", "title": "Build notifications panel", "description": "Show upcoming deadlines and overdue tasks.", "status": "todo", "priority": "high", "deadline": "2026-05-09", "tags": ["1", "4", "9"], "createdAt": "2026-03-21T08:35:00.000Z", "updatedAt": "2026-03-21T08:35:00.000Z" },
-    { "id": "42", "title": "Implement audit log endpoint", "description": "Record task status transitions.", "status": "inProgress", "priority": "high", "deadline": "2026-05-10", "tags": ["2", "4"], "createdAt": "2026-03-21T12:15:00.000Z", "updatedAt": "2026-04-02T09:30:00.000Z" },
-    { "id": "43", "title": "Fix incorrect overdue highlight", "description": "Handle local timezone cut-off properly.", "status": "done", "priority": "high", "deadline": "2026-04-05", "tags": ["3", "1"], "createdAt": "2026-03-22T09:20:00.000Z", "updatedAt": "2026-04-02T11:55:00.000Z" },
-    { "id": "44", "title": "Add templates for common tasks", "description": "Let users start from predefined forms.", "status": "todo", "priority": "medium", "deadline": "2026-05-11", "tags": ["4", "9"], "createdAt": "2026-03-22T14:50:00.000Z", "updatedAt": "2026-03-22T14:50:00.000Z" },
-    { "id": "45", "title": "Refactor form validation schema", "description": "Extract shared zod validators.", "status": "inProgress", "priority": "medium", "deadline": "2026-05-12", "tags": ["5", "6"], "createdAt": "2026-03-23T08:45:00.000Z", "updatedAt": "2026-04-02T15:05:00.000Z" },
-    { "id": "46", "title": "Write regression tests for status patch", "description": "Ensure quick status updates stay isolated.", "status": "todo", "priority": "high", "deadline": "2026-05-13", "tags": ["6", "3"], "createdAt": "2026-03-23T12:35:00.000Z", "updatedAt": "2026-03-23T12:35:00.000Z" },
-    { "id": "47", "title": "Document keyboard navigation", "description": "List supported shortcuts and focus rules.", "status": "done", "priority": "low", "deadline": "2026-04-06", "tags": ["7", "9"], "createdAt": "2026-03-24T09:30:00.000Z", "updatedAt": "2026-04-03T10:25:00.000Z" },
-    { "id": "48", "title": "Set up preview environment", "description": "Deploy every pull request automatically.", "status": "inProgress", "priority": "high", "deadline": "2026-05-14", "tags": ["8", "2"], "createdAt": "2026-03-24T15:10:00.000Z", "updatedAt": "2026-04-03T14:40:00.000Z" },
-    { "id": "49", "title": "Research AI task suggestions", "description": "Explore automatic title and tag suggestions.", "status": "todo", "priority": "low", "deadline": "2026-05-15", "tags": ["10", "4"], "createdAt": "2026-03-25T10:15:00.000Z", "updatedAt": "2026-03-25T10:15:00.000Z" },
-    { "id": "50", "title": "Polish mobile task details view", "description": "Improve spacing and typography on small screens.", "status": "done", "priority": "medium", "deadline": "2026-04-07", "tags": ["9", "1"], "createdAt": "2026-03-25T13:55:00.000Z", "updatedAt": "2026-04-03T18:05:00.000Z" }
-  ]
+    {
+      "id": "1",
+      "title": "Design login page layout",
+      "description": "Prepare responsive structure for the login screen.\nCreate desktop and mobile layouts.\nAlign spacing tokens with design system.\nValidate keyboard navigation and focus order.\nCollect review notes and finalize component specs.",
+      "status": "done",
+      "priority": 1,
+      "deadline": "2026-03-28",
+      "tags": [
+        "1",
+        "4",
+        "9"
+      ],
+      "createdAt": "2026-03-01T09:00:00.000Z",
+      "updatedAt": "2026-03-01T09:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "Implement JWT refresh flow",
+      "description": "Add token refresh endpoint integration.\nHandle expired access token scenario.\nRetry failed request after refresh.\nStore refreshed token pair safely.\nAdd fallback redirect to login on refresh failure.",
+      "status": "inProgress",
+      "priority": 1,
+      "deadline": "2026-03-30",
+      "tags": [
+        "2",
+        "4"
+      ],
+      "createdAt": "2026-03-01T10:00:00.000Z",
+      "updatedAt": "2026-03-10T08:30:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Fix profile avatar upload error",
+      "description": "Investigate 413 response for large files.",
+      "status": "inProgress",
+      "priority": 2,
+      "deadline": "2026-04-01",
+      "tags": [
+        "2",
+        "3"
+      ],
+      "createdAt": "2026-03-02T08:20:00.000Z",
+      "updatedAt": "2026-03-12T12:15:00.000Z"
+    },
+    {
+      "id": "4",
+      "title": "Add forgot password form",
+      "description": "Create UI and validation for reset request.\nConnect form to reset endpoint.\nShow success banner after submit.\nHandle validation errors from server.\nAdd loading and disabled states for submit button.",
+      "status": "inProgress",
+      "priority": 2,
+      "deadline": "2026-04-06",
+      "tags": [
+        "1",
+        "4",
+        "9"
+      ],
+      "createdAt": "2026-03-02T10:10:00.000Z",
+      "updatedAt": "2026-03-02T10:10:00.000Z"
+    },
+    {
+      "id": "5",
+      "title": "Refactor auth middleware",
+      "description": "Split middleware by domain responsibilities.\nMove token checks into dedicated helper.\nExtract permission checks into reusable module.\nAdd unit tests for guard branches.\nDocument middleware execution order.",
+      "status": "todo",
+      "priority": 1,
+      "deadline": "2026-04-08",
+      "tags": [
+        "2",
+        "5"
+      ],
+      "createdAt": "2026-03-03T09:30:00.000Z",
+      "updatedAt": "2026-03-14T09:05:00.000Z"
+    },
+    {
+      "id": "6",
+      "title": "Write unit tests for auth hooks",
+      "description": "Cover success and error branches.\nMock network failures in test doubles.\nVerify retries and cancellation behavior.\nCheck token parsing edge cases.\nEnsure consistent hook return shape.",
+      "status": "todo",
+      "priority": 2,
+      "deadline": "2026-04-10",
+      "tags": [
+        "1",
+        "6"
+      ],
+      "createdAt": "2026-03-03T11:45:00.000Z",
+      "updatedAt": "2026-03-03T11:45:00.000Z"
+    },
+    {
+      "id": "7",
+      "title": "Document API authentication",
+      "description": "Add examples for token exchange.",
+      "status": "done",
+      "priority": 3,
+      "deadline": "2026-03-22",
+      "tags": [
+        "7",
+        "2"
+      ],
+      "createdAt": "2026-03-04T08:05:00.000Z",
+      "updatedAt": "2026-03-18T16:30:00.000Z"
+    },
+    {
+      "id": "8",
+      "title": "Configure CI lint pipeline",
+      "description": "Run lint and typecheck on pull requests.\nAdd caching for node modules.\nParallelize lint and typecheck jobs.\nFail build on warnings for critical paths.\nPost concise status summary to PR.",
+      "status": "inProgress",
+      "priority": 2,
+      "deadline": "2026-03-31",
+      "tags": [
+        "8",
+        "6"
+      ],
+      "createdAt": "2026-03-04T12:00:00.000Z",
+      "updatedAt": "2026-03-19T07:50:00.000Z"
+    },
+    {
+      "id": "9",
+      "title": "Research accessibility audit tools",
+      "description": "Compare axe-core and lighthouse workflows.\nRun both tools against critical pages.\nList overlaps and unique findings.\nEstimate integration effort for CI.\nPropose baseline accessibility checklist.",
+      "status": "todo",
+      "priority": 3,
+      "deadline": "2026-04-14",
+      "tags": [
+        "10",
+        "9"
+      ],
+      "createdAt": "2026-03-05T09:15:00.000Z",
+      "updatedAt": "2026-03-05T09:15:00.000Z"
+    },
+    {
+      "id": "10",
+      "title": "Create onboarding checklist",
+      "description": "Prepare first-week tasks for new developers.",
+      "status": "done",
+      "priority": 3,
+      "deadline": "2026-03-25",
+      "tags": [
+        "7",
+        "4"
+      ],
+      "createdAt": "2026-03-05T13:40:00.000Z",
+      "updatedAt": "2026-03-21T10:20:00.000Z"
+    },
+    {
+      "id": "11",
+      "title": "Build dashboard summary cards",
+      "description": "Show totals for active and completed tasks.\nAdd loading placeholders for counters.\nDisplay trend compared to previous week.\nHighlight overdue task count clearly.\nProvide quick links to filtered task views.",
+      "status": "done",
+      "priority": 1,
+      "deadline": "2026-03-31",
+      "tags": [
+        "1",
+        "4"
+      ],
+      "createdAt": "2026-03-06T08:50:00.000Z",
+      "updatedAt": "2026-03-22T09:10:00.000Z"
+    },
+    {
+      "id": "12",
+      "title": "Optimize task list query",
+      "status": "todo",
+      "priority": 1,
+      "deadline": "2026-04-18",
+      "tags": [
+        "2",
+        "5"
+      ],
+      "createdAt": "2026-03-06T11:20:00.000Z",
+      "updatedAt": "2026-03-06T11:20:00.000Z"
+    },
+    {
+      "id": "13",
+      "title": "Fix sorting by deadline bug",
+      "description": "Correct comparator for date strings.",
+      "status": "done",
+      "priority": 2,
+      "deadline": "2026-03-24",
+      "tags": [
+        "3",
+        "1"
+      ],
+      "createdAt": "2026-03-07T09:00:00.000Z",
+      "updatedAt": "2026-03-23T15:25:00.000Z"
+    },
+    {
+      "id": "14",
+      "title": "Add task duplication feature",
+      "description": "",
+      "status": "todo",
+      "priority": 2,
+      "deadline": "2026-04-19",
+      "tags": [
+        "4",
+        "1"
+      ],
+      "createdAt": "2026-03-07T14:35:00.000Z",
+      "updatedAt": "2026-03-07T14:35:00.000Z"
+    },
+    {
+      "id": "15",
+      "title": "Refactor task card component",
+      "description": "Split visual and container logic.\nMove overdue checks into utility.\nExtract status selector into subcomponent.\nStabilize memoization for tag chips.\nAdd snapshot tests for card variants.",
+      "status": "inProgress",
+      "priority": 2,
+      "deadline": "2026-04-20",
+      "tags": [
+        "5",
+        "1"
+      ],
+      "createdAt": "2026-03-08T08:40:00.000Z",
+      "updatedAt": "2026-03-24T11:45:00.000Z"
+    },
+    {
+      "id": "16",
+      "title": "Write integration tests for filters",
+      "description": "Cover status, priority, and tag filters.",
+      "status": "todo",
+      "priority": 2,
+      "deadline": "2026-04-21",
+      "tags": [
+        "6",
+        "1"
+      ],
+      "createdAt": "2026-03-08T12:10:00.000Z",
+      "updatedAt": "2026-03-08T12:10:00.000Z"
+    },
+    {
+      "id": "17",
+      "title": "Update project README setup",
+      "description": "Describe local run with JSON Server.",
+      "status": "done",
+      "priority": 3,
+      "deadline": "2026-03-28",
+      "tags": [
+        "7",
+        "8"
+      ],
+      "createdAt": "2026-03-09T10:05:00.000Z",
+      "updatedAt": "2026-03-26T13:00:00.000Z"
+    },
+    {
+      "id": "18",
+      "title": "Create staging deployment script",
+      "description": "Add one-command deploy for staging.\nValidate environment variables before deploy.\nRun migrations conditionally.\nPrint deployment summary in terminal.\nSend notification to team channel on success.",
+      "status": "inProgress",
+      "priority": 1,
+      "deadline": "2026-04-22",
+      "tags": [
+        "8",
+        "2"
+      ],
+      "createdAt": "2026-03-09T15:30:00.000Z",
+      "updatedAt": "2026-03-27T08:15:00.000Z"
+    },
+    {
+      "id": "19",
+      "title": "Research state normalization",
+      "description": "Evaluate keeping tags by id dictionary.",
+      "status": "todo",
+      "priority": 3,
+      "deadline": "2026-04-23",
+      "tags": [
+        "10",
+        "5"
+      ],
+      "createdAt": "2026-03-10T09:25:00.000Z",
+      "updatedAt": "2026-03-10T09:25:00.000Z"
+    },
+    {
+      "id": "20",
+      "title": "Improve empty state copy",
+      "description": "Make messaging clearer for first-time users.",
+      "status": "done",
+      "priority": 3,
+      "deadline": "2026-03-29",
+      "tags": [
+        "9",
+        "7"
+      ],
+      "createdAt": "2026-03-10T13:20:00.000Z",
+      "updatedAt": "2026-03-28T09:40:00.000Z"
+    },
+    {
+      "id": "21",
+      "title": "Implement keyboard shortcuts",
+      "description": "Support quick add and quick search.\nMap shortcuts to command handlers.\nPrevent conflicts with browser defaults.\nAdd visual hint panel for users.\nWrite tests for key combination parser.",
+      "status": "inProgress",
+      "priority": 2,
+      "deadline": "2026-04-01",
+      "tags": [
+        "1",
+        "9"
+      ],
+      "createdAt": "2026-03-11T08:55:00.000Z",
+      "updatedAt": "2026-03-28T16:20:00.000Z"
+    },
+    {
+      "id": "22",
+      "title": "Add rate limiting to API",
+      "description": "Protect task endpoints from abuse.\nAdd IP-based bucket strategy.\nDefine limits per endpoint group.\nReturn clear headers for remaining quota.\nDocument behavior for blocked requests.",
+      "status": "todo",
+      "priority": 1,
+      "deadline": "2026-04-25",
+      "tags": [
+        "2",
+        "8"
+      ],
+      "createdAt": "2026-03-11T11:00:00.000Z",
+      "updatedAt": "2026-03-11T11:00:00.000Z"
+    },
+    {
+      "id": "23",
+      "title": "Fix duplicate tag selection issue",
+      "description": "Prevent duplicate values in autocomplete.",
+      "status": "done",
+      "priority": 2,
+      "deadline": "2026-03-30",
+      "tags": [
+        "3",
+        "1",
+        "9"
+      ],
+      "createdAt": "2026-03-12T09:35:00.000Z",
+      "updatedAt": "2026-03-29T10:30:00.000Z"
+    },
+    {
+      "id": "24",
+      "title": "Create bulk edit for tasks",
+      "status": "todo",
+      "priority": 1,
+      "deadline": "2026-04-26",
+      "tags": [
+        "4",
+        "1"
+      ],
+      "createdAt": "2026-03-12T14:45:00.000Z",
+      "updatedAt": "2026-03-12T14:45:00.000Z"
+    },
+    {
+      "id": "25",
+      "title": "Refactor API error handler",
+      "description": "Standardize shape for client errors.",
+      "status": "inProgress",
+      "priority": 1,
+      "deadline": "2026-04-27",
+      "tags": [
+        "5",
+        "2"
+      ],
+      "createdAt": "2026-03-13T08:15:00.000Z",
+      "updatedAt": "2026-03-29T15:10:00.000Z"
+    },
+    {
+      "id": "26",
+      "title": "Add component snapshot tests",
+      "description": "",
+      "status": "todo",
+      "priority": 3,
+      "deadline": "2026-04-28",
+      "tags": [
+        "6",
+        "1"
+      ],
+      "createdAt": "2026-03-13T12:40:00.000Z",
+      "updatedAt": "2026-03-13T12:40:00.000Z"
+    },
+    {
+      "id": "27",
+      "title": "Write docs for contribution flow",
+      "description": "Describe branches, checks, and reviews.",
+      "status": "done",
+      "priority": 3,
+      "deadline": "2026-03-31",
+      "tags": [
+        "7",
+        "8"
+      ],
+      "createdAt": "2026-03-14T09:05:00.000Z",
+      "updatedAt": "2026-03-30T11:55:00.000Z"
+    },
+    {
+      "id": "28",
+      "title": "Add Dockerfile for frontend",
+      "description": "Package app for repeatable deployment.",
+      "status": "inProgress",
+      "priority": 2,
+      "deadline": "2026-04-29",
+      "tags": [
+        "8",
+        "1"
+      ],
+      "createdAt": "2026-03-14T15:20:00.000Z",
+      "updatedAt": "2026-03-30T17:05:00.000Z"
+    },
+    {
+      "id": "29",
+      "title": "Research pagination strategies",
+      "description": "Compare offset and cursor implementation.",
+      "status": "todo",
+      "priority": 2,
+      "deadline": "2026-04-30",
+      "tags": [
+        "10",
+        "2"
+      ],
+      "createdAt": "2026-03-15T10:00:00.000Z",
+      "updatedAt": "2026-03-15T10:00:00.000Z"
+    },
+    {
+      "id": "30",
+      "title": "Improve color contrast in badges",
+      "description": "Update status palette for accessibility.",
+      "status": "done",
+      "priority": 2,
+      "deadline": "2026-04-01",
+      "tags": [
+        "9",
+        "3"
+      ],
+      "createdAt": "2026-03-15T13:30:00.000Z",
+      "updatedAt": "2026-03-31T09:20:00.000Z"
+    },
+    {
+      "id": "31",
+      "title": "Implement calendar view toggle",
+      "description": "Display tasks grouped by due date.",
+      "status": "inProgress",
+      "priority": 1,
+      "deadline": "2026-05-02",
+      "tags": [
+        "1",
+        "4"
+      ],
+      "createdAt": "2026-03-16T08:25:00.000Z",
+      "updatedAt": "2026-03-31T12:00:00.000Z"
+    },
+    {
+      "id": "32",
+      "title": "Add backend health endpoint",
+      "description": "Return dependencies and uptime info.",
+      "status": "todo",
+      "priority": 2,
+      "deadline": "2026-05-03",
+      "tags": [
+        "2",
+        "8"
+      ],
+      "createdAt": "2026-03-16T11:50:00.000Z",
+      "updatedAt": "2026-03-16T11:50:00.000Z"
+    },
+    {
+      "id": "33",
+      "title": "Fix stale cache after task update",
+      "description": "Invalidate related list and detail queries.",
+      "status": "done",
+      "priority": 1,
+      "deadline": "2026-04-02",
+      "tags": [
+        "3",
+        "2"
+      ],
+      "createdAt": "2026-03-17T09:40:00.000Z",
+      "updatedAt": "2026-03-31T14:45:00.000Z"
+    },
+    {
+      "id": "34",
+      "title": "Create recurring task prototype",
+      "description": "Draft weekly recurrence rules.",
+      "status": "todo",
+      "priority": 3,
+      "deadline": "2026-05-04",
+      "tags": [
+        "4",
+        "10"
+      ],
+      "createdAt": "2026-03-17T14:10:00.000Z",
+      "updatedAt": "2026-03-17T14:10:00.000Z"
+    },
+    {
+      "id": "35",
+      "title": "Refactor date utility helpers",
+      "description": "Unify timezone handling in one module.",
+      "status": "inProgress",
+      "priority": 2,
+      "deadline": "2026-05-05",
+      "tags": [
+        "5",
+        "1"
+      ],
+      "createdAt": "2026-03-18T08:30:00.000Z",
+      "updatedAt": "2026-03-31T16:05:00.000Z"
+    },
+    {
+      "id": "36",
+      "title": "Add e2e tests for CRUD flow",
+      "description": "Cover create, edit, status patch, delete.",
+      "status": "todo",
+      "priority": 1,
+      "deadline": "2026-05-06",
+      "tags": [
+        "6",
+        "4"
+      ],
+      "createdAt": "2026-03-18T12:25:00.000Z",
+      "updatedAt": "2026-03-18T12:25:00.000Z"
+    },
+    {
+      "id": "37",
+      "title": "Document API pagination contract",
+      "description": "Explain limit, page, and total fields.",
+      "status": "done",
+      "priority": 3,
+      "deadline": "2026-04-03",
+      "tags": [
+        "7",
+        "2"
+      ],
+      "createdAt": "2026-03-19T09:10:00.000Z",
+      "updatedAt": "2026-04-01T08:35:00.000Z"
+    },
+    {
+      "id": "38",
+      "title": "Automate release notes generation",
+      "description": "Create changelog from conventional commits.",
+      "status": "inProgress",
+      "priority": 2,
+      "deadline": "2026-05-07",
+      "tags": [
+        "8",
+        "7"
+      ],
+      "createdAt": "2026-03-19T15:00:00.000Z",
+      "updatedAt": "2026-04-01T13:10:00.000Z"
+    },
+    {
+      "id": "39",
+      "title": "Research offline-first behavior",
+      "description": "Evaluate cache persistence approach.",
+      "status": "todo",
+      "priority": 3,
+      "deadline": "2026-05-08",
+      "tags": [
+        "10",
+        "1"
+      ],
+      "createdAt": "2026-03-20T10:30:00.000Z",
+      "updatedAt": "2026-03-20T10:30:00.000Z"
+    },
+    {
+      "id": "40",
+      "title": "Improve drag and drop affordance",
+      "description": "Add clearer visual drop indicators.",
+      "status": "done",
+      "priority": 2,
+      "deadline": "2026-04-04",
+      "tags": [
+        "9",
+        "4"
+      ],
+      "createdAt": "2026-03-20T13:45:00.000Z",
+      "updatedAt": "2026-04-01T17:20:00.000Z"
+    },
+    {
+      "id": "41",
+      "title": "Build notifications panel",
+      "description": "Show upcoming deadlines and overdue tasks.",
+      "status": "todo",
+      "priority": 1,
+      "deadline": "2026-05-09",
+      "tags": [
+        "1",
+        "4",
+        "9"
+      ],
+      "createdAt": "2026-03-21T08:35:00.000Z",
+      "updatedAt": "2026-03-21T08:35:00.000Z"
+    },
+    {
+      "id": "42",
+      "title": "Implement audit log endpoint",
+      "description": "Record task status transitions.",
+      "status": "inProgress",
+      "priority": 1,
+      "deadline": "2026-05-10",
+      "tags": [
+        "2",
+        "4"
+      ],
+      "createdAt": "2026-03-21T12:15:00.000Z",
+      "updatedAt": "2026-04-02T09:30:00.000Z"
+    },
+    {
+      "id": "43",
+      "title": "Fix incorrect overdue highlight",
+      "description": "Handle local timezone cut-off properly.",
+      "status": "done",
+      "priority": 1,
+      "deadline": "2026-04-05",
+      "tags": [
+        "3",
+        "1"
+      ],
+      "createdAt": "2026-03-22T09:20:00.000Z",
+      "updatedAt": "2026-04-02T11:55:00.000Z"
+    },
+    {
+      "id": "44",
+      "title": "Add templates for common tasks",
+      "description": "Let users start from predefined forms.",
+      "status": "todo",
+      "priority": 2,
+      "deadline": "2026-05-11",
+      "tags": [
+        "4",
+        "9"
+      ],
+      "createdAt": "2026-03-22T14:50:00.000Z",
+      "updatedAt": "2026-03-22T14:50:00.000Z"
+    },
+    {
+      "id": "45",
+      "title": "Refactor form validation schema",
+      "description": "Extract shared zod validators.",
+      "status": "inProgress",
+      "priority": 2,
+      "deadline": "2026-05-12",
+      "tags": [
+        "5",
+        "6"
+      ],
+      "createdAt": "2026-03-23T08:45:00.000Z",
+      "updatedAt": "2026-04-02T15:05:00.000Z"
+    },
+    {
+      "id": "46",
+      "title": "Write regression tests for status patch",
+      "description": "Ensure quick status updates stay isolated.",
+      "status": "todo",
+      "priority": 1,
+      "deadline": "2026-05-13",
+      "tags": [
+        "6",
+        "3"
+      ],
+      "createdAt": "2026-03-23T12:35:00.000Z",
+      "updatedAt": "2026-03-23T12:35:00.000Z"
+    },
+    {
+      "id": "47",
+      "title": "Document keyboard navigation",
+      "description": "List supported shortcuts and focus rules.",
+      "status": "done",
+      "priority": 3,
+      "deadline": "2026-04-06",
+      "tags": [
+        "7",
+        "9"
+      ],
+      "createdAt": "2026-03-24T09:30:00.000Z",
+      "updatedAt": "2026-04-03T10:25:00.000Z"
+    },
+    {
+      "id": "48",
+      "title": "Set up preview environment",
+      "description": "Deploy every pull request automatically.",
+      "status": "inProgress",
+      "priority": 1,
+      "deadline": "2026-05-14",
+      "tags": [
+        "8",
+        "2"
+      ],
+      "createdAt": "2026-03-24T15:10:00.000Z",
+      "updatedAt": "2026-04-03T14:40:00.000Z"
+    },
+    {
+      "id": "49",
+      "title": "Research AI task suggestions",
+      "description": "Explore automatic title and tag suggestions.",
+      "status": "todo",
+      "priority": 3,
+      "deadline": "2026-05-15",
+      "tags": [
+        "10",
+        "4"
+      ],
+      "createdAt": "2026-03-25T10:15:00.000Z",
+      "updatedAt": "2026-03-25T10:15:00.000Z"
+    },
+    {
+      "id": "50",
+      "title": "Polish mobile task details view",
+      "description": "Improve spacing and typography on small screens.",
+      "status": "done",
+      "priority": 2,
+      "deadline": "2026-04-07",
+      "tags": [
+        "9",
+        "1"
+      ],
+      "createdAt": "2026-03-25T13:55:00.000Z",
+      "updatedAt": "2026-04-03T18:05:00.000Z"
+    },
+    {
+      "id": "51",
+      "title": "Prepare release checklist",
+      "description": "Collect all release prerequisites and validate milestones.",
+      "status": "todo",
+      "priority": 2,
+      "deadline": "2026-04-08",
+      "tags": [
+        "7",
+        "8"
+      ],
+      "createdAt": "2026-03-26T08:10:00.000Z",
+      "updatedAt": "2026-03-26T08:10:00.000Z"
+    },
+    {
+      "id": "52",
+      "title": "Refine error toast messages",
+      "description": "Make failure feedback clearer and actionable.",
+      "status": "inProgress",
+      "priority": 3,
+      "deadline": "2026-04-09",
+      "tags": [
+        "1",
+        "9"
+      ],
+      "createdAt": "2026-03-26T09:25:00.000Z",
+      "updatedAt": "2026-03-27T10:00:00.000Z"
+    },
+    {
+      "id": "53",
+      "title": "Add audit event for deletes",
+      "description": "Track task delete events in backend logs.",
+      "status": "todo",
+      "priority": 1,
+      "deadline": "2026-04-10",
+      "tags": [
+        "2",
+        "4"
+      ],
+      "createdAt": "2026-03-26T10:40:00.000Z",
+      "updatedAt": "2026-03-26T10:40:00.000Z"
+    },
+    {
+      "id": "54",
+      "title": "Document coding standards",
+      "description": "Create a short handbook for code style rules.",
+      "status": "done",
+      "priority": 3,
+      "deadline": "2026-04-01",
+      "tags": [
+        "7",
+        "5"
+      ],
+      "createdAt": "2026-03-26T12:00:00.000Z",
+      "updatedAt": "2026-03-30T13:10:00.000Z"
+    },
+    {
+      "id": "55",
+      "title": "Improve task card spacing",
+      "description": "Align vertical rhythm for metadata rows.",
+      "status": "inProgress",
+      "priority": 2,
+      "deadline": "2026-04-11",
+      "tags": [
+        "1",
+        "9"
+      ],
+      "createdAt": "2026-03-26T13:15:00.000Z",
+      "updatedAt": "2026-03-27T16:45:00.000Z"
+    },
+    {
+      "id": "56",
+      "title": "Create API smoke script",
+      "description": "Run quick endpoint checks before deploy.",
+      "status": "todo",
+      "priority": 2,
+      "deadline": "2026-04-12",
+      "tags": [
+        "2",
+        "8"
+      ],
+      "createdAt": "2026-03-26T14:25:00.000Z",
+      "updatedAt": "2026-03-26T14:25:00.000Z"
+    },
+    {
+      "id": "57",
+      "title": "Investigate flaky test suite",
+      "description": "Identify unstable tests and root causes.",
+      "status": "inProgress",
+      "priority": 1,
+      "deadline": "2026-04-13",
+      "tags": [
+        "6",
+        "3"
+      ],
+      "createdAt": "2026-03-26T15:30:00.000Z",
+      "updatedAt": "2026-03-28T09:20:00.000Z"
+    },
+    {
+      "id": "58",
+      "title": "Add keyboard hint tooltip",
+      "description": "Show shortcut hints near search input.",
+      "status": "todo",
+      "priority": 3,
+      "deadline": "2026-04-14",
+      "tags": [
+        "9",
+        "4"
+      ],
+      "createdAt": "2026-03-26T16:45:00.000Z",
+      "updatedAt": "2026-03-26T16:45:00.000Z"
+    },
+    {
+      "id": "59",
+      "title": "Refactor tag reducer",
+      "description": "Split normalization and selection helpers.",
+      "status": "done",
+      "priority": 2,
+      "deadline": "2026-04-02",
+      "tags": [
+        "5",
+        "1"
+      ],
+      "createdAt": "2026-03-27T08:05:00.000Z",
+      "updatedAt": "2026-03-30T10:15:00.000Z"
+    },
+    {
+      "id": "60",
+      "title": "Backfill missing docs links",
+      "status": "todo",
+      "priority": 3,
+      "deadline": "2026-04-15",
+      "tags": [
+        "7",
+        "10"
+      ],
+      "createdAt": "2026-03-27T09:35:00.000Z",
+      "updatedAt": "2026-03-27T09:35:00.000Z"
+    },
+    {
+      "id": "61",
+      "title": "Add tag color legend",
+      "description": "Display legend for semantic tag groups.",
+      "status": "inProgress",
+      "priority": 2,
+      "deadline": "2026-04-16",
+      "tags": [
+        "9",
+        "1"
+      ],
+      "createdAt": "2026-03-27T10:50:00.000Z",
+      "updatedAt": "2026-03-28T11:00:00.000Z"
+    },
+    {
+      "id": "62",
+      "title": "Implement optimistic status update",
+      "description": "Update status in UI before server response.",
+      "status": "todo",
+      "priority": 1,
+      "deadline": "2026-04-17",
+      "tags": [
+        "4",
+        "1"
+      ],
+      "createdAt": "2026-03-27T12:10:00.000Z",
+      "updatedAt": "2026-03-27T12:10:00.000Z"
+    },
+    {
+      "id": "63",
+      "title": "Fix header alignment regression",
+      "description": "Correct misplaced controls on narrow width.",
+      "status": "done",
+      "priority": 2,
+      "deadline": "2026-04-03",
+      "tags": [
+        "3",
+        "9"
+      ],
+      "createdAt": "2026-03-27T13:30:00.000Z",
+      "updatedAt": "2026-03-30T12:40:00.000Z"
+    },
+    {
+      "id": "64",
+      "title": "Review API timeout strategy",
+      "description": "Decide sensible timeout defaults per endpoint.",
+      "status": "inProgress",
+      "priority": 1,
+      "deadline": "2026-04-18",
+      "tags": [
+        "2",
+        "10"
+      ],
+      "createdAt": "2026-03-27T14:45:00.000Z",
+      "updatedAt": "2026-03-28T15:20:00.000Z"
+    },
+    {
+      "id": "65",
+      "title": "Add empty-state illustration",
+      "description": "",
+      "status": "todo",
+      "priority": 3,
+      "deadline": "2026-04-19",
+      "tags": [
+        "9",
+        "4"
+      ],
+      "createdAt": "2026-03-27T16:05:00.000Z",
+      "updatedAt": "2026-03-27T16:05:00.000Z"
+    },
+    {
+      "id": "66",
+      "title": "Migrate status labels to i18n",
+      "description": "Move hardcoded labels to translation map.",
+      "status": "inProgress",
+      "priority": 2,
+      "deadline": "2026-04-20",
+      "tags": [
+        "1",
+        "7"
+      ],
+      "createdAt": "2026-03-28T08:20:00.000Z",
+      "updatedAt": "2026-03-29T09:55:00.000Z"
+    },
+    {
+      "id": "67",
+      "title": "Add healthcheck to docs",
+      "description": "Document endpoint and expected payload.",
+      "status": "done",
+      "priority": 3,
+      "deadline": "2026-04-04",
+      "tags": [
+        "7",
+        "2"
+      ],
+      "createdAt": "2026-03-28T09:40:00.000Z",
+      "updatedAt": "2026-03-30T08:30:00.000Z"
+    },
+    {
+      "id": "68",
+      "title": "Optimize list virtualization",
+      "description": "Benchmark rendering of long task lists.",
+      "status": "todo",
+      "priority": 1,
+      "deadline": "2026-04-21",
+      "tags": [
+        "1",
+        "10"
+      ],
+      "createdAt": "2026-03-28T10:55:00.000Z",
+      "updatedAt": "2026-03-28T10:55:00.000Z"
+    },
+    {
+      "id": "69",
+      "title": "Stabilize CI cache keys",
+      "description": "Reduce unnecessary dependency reinstalls.",
+      "status": "inProgress",
+      "priority": 2,
+      "deadline": "2026-04-22",
+      "tags": [
+        "8",
+        "6"
+      ],
+      "createdAt": "2026-03-28T12:10:00.000Z",
+      "updatedAt": "2026-03-29T11:10:00.000Z"
+    },
+    {
+      "id": "70",
+      "title": "Fix stale breadcrumb title",
+      "description": "Update page title after route changes.",
+      "status": "todo",
+      "priority": 2,
+      "deadline": "2026-04-23",
+      "tags": [
+        "3",
+        "1"
+      ],
+      "createdAt": "2026-03-28T13:35:00.000Z",
+      "updatedAt": "2026-03-28T13:35:00.000Z"
+    },
+    {
+      "id": "71",
+      "title": "Improve tooltip wording",
+      "description": "Shorten overdue tooltip phrasing.",
+      "status": "done",
+      "priority": 3,
+      "deadline": "2026-04-05",
+      "tags": [
+        "9",
+        "7"
+      ],
+      "createdAt": "2026-03-28T14:50:00.000Z",
+      "updatedAt": "2026-03-30T09:45:00.000Z"
+    },
+    {
+      "id": "72",
+      "title": "Add release retrospective notes",
+      "description": "Capture wins and action items post release.",
+      "status": "todo",
+      "priority": 3,
+      "deadline": "2026-04-24",
+      "tags": [
+        "7",
+        "10"
+      ],
+      "createdAt": "2026-03-28T16:00:00.000Z",
+      "updatedAt": "2026-03-28T16:00:00.000Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

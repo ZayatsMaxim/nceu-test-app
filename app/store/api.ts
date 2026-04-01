@@ -1,17 +1,63 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { Task, Tag } from "@/app/entities/types";
+import type { Task, Tag, TaskPriority, TaskStatus } from "@/app/entities/types";
+
+export type GetTasksParams = {
+  page: number;
+  limit: number;
+  sortBy?: "createdAt" | "deadline" | "priority";
+  sortOrder?: "asc" | "desc";
+  statuses?: TaskStatus[];
+  priorities?: TaskPriority[];
+  tags?: string[];
+};
+
+export type PaginatedTasks = {
+  items: Task[];
+  total: number;
+};
+
+export type UpdateTaskStatusPayload = {
+  id: string;
+  status: TaskStatus;
+};
+
+const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export const api = createApi({
   reducerPath: "api",
   baseQuery: fetchBaseQuery({ baseUrl: "http://localhost:3001" }),
   tagTypes: ["Task", "Tag"],
   endpoints: (builder) => ({
-    getTasks: builder.query<Task[], void>({
-      query: () => "/tasks",
+    getTasks: builder.query<PaginatedTasks, GetTasksParams>({
+      query: ({ page, limit, sortBy, sortOrder, statuses = [], priorities = [], tags = [] }) => {
+        const searchParams = new URLSearchParams();
+        searchParams.set("_page", String(page));
+        searchParams.set("_limit", String(limit));
+        if (sortBy) {
+          searchParams.set("_sort", sortBy);
+          searchParams.set("_order", sortOrder ?? "asc");
+        }
+        statuses.forEach((status) => searchParams.append("status", status));
+        priorities.forEach((priority) => searchParams.append("priority", String(priority)));
+        if (tags.length > 0) {
+          const andRegex = tags.map((tagId) => `(?=.*${escapeRegex(tagId)})`).join("") + ".*";
+          searchParams.set("tags_like", andRegex);
+        }
+        return {
+          url: `/tasks?${searchParams.toString()}`,
+        };
+      },
+      transformResponse: (response: Task[], meta): PaginatedTasks => {
+        const totalHeader = meta?.response?.headers.get("X-Total-Count");
+        return {
+          items: response,
+          total: totalHeader ? Number(totalHeader) : response.length,
+        };
+      },
       providesTags: (result) =>
         result
           ? [
-              ...result.map((task) => ({ type: "Task" as const, id: task.id })),
+              ...result.items.map((task) => ({ type: "Task" as const, id: task.id })),
               { type: "Task" as const, id: "LIST" },
             ]
           : [{ type: "Task" as const, id: "LIST" }],
@@ -20,6 +66,18 @@ export const api = createApi({
     getTaskById: builder.query<Task, string>({
       query: (id) => `/tasks/${id}`,
       providesTags: (_result, _error, id) => [{ type: "Task", id }],
+    }),
+
+    updateTaskStatus: builder.mutation<Task, UpdateTaskStatusPayload>({
+      query: ({ id, status }) => ({
+        url: `/tasks/${id}`,
+        method: "PATCH",
+        body: { status },
+      }),
+      invalidatesTags: (_result, _error, { id }) => [
+        { type: "Task", id },
+        { type: "Task", id: "LIST" },
+      ],
     }),
 
     getTags: builder.query<Tag[], void>({
@@ -39,5 +97,6 @@ export const api = createApi({
 export const {
   useGetTasksQuery,
   useGetTaskByIdQuery,
+  useUpdateTaskStatusMutation,
   useGetTagsQuery,
 } = api;

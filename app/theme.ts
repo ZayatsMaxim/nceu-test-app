@@ -6,6 +6,7 @@ declare module "@mui/material/styles" {
       taskCard: {
         overdue: string;
         dueToday: string;
+        done: string;
       };
     };
   }
@@ -15,6 +16,7 @@ declare module "@mui/material/styles" {
       taskCard?: {
         overdue?: string;
         dueToday?: string;
+        done?: string;
       };
     };
   }
@@ -25,6 +27,7 @@ export const appTheme = createTheme({
     taskCard: {
       overdue: alpha("#f44336", 0.22),
       dueToday: alpha("#ff9800", 0.22),
+      done: alpha("#2196f3", 0.2),
     },
   },
   palette: {
