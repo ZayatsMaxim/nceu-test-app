@@ -19,6 +19,7 @@ import {
   Typography,
 } from "@mui/material";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
+import CloseIcon from "@mui/icons-material/Close";
 import SearchIcon from "@mui/icons-material/Search";
 import SortIcon from "@mui/icons-material/Sort";
 import { useMemo, useState } from "react";
@@ -87,6 +88,7 @@ const getInitialFilterValues = () => {
     statuses: ["todo", "inProgress", "done"] as TaskStatus[],
     priorities: [1, 2, 3] as TaskPriority[],
     tags: [] as string[],
+    search: "",
   };
 
   const fromCookie = getCookieValue(FILTERS_COOKIE_KEY);
@@ -99,6 +101,7 @@ const getInitialFilterValues = () => {
       statuses?: TaskStatus[];
       priorities?: TaskPriority[];
       tags?: string[];
+      search?: string;
     };
 
     return {
@@ -110,6 +113,7 @@ const getInitialFilterValues = () => {
           PRIORITY_OPTIONS.includes(priority)
         ) ?? fallback.priorities,
       tags: parsed.tags?.filter((tag): tag is string => typeof tag === "string") ?? fallback.tags,
+      search: typeof parsed.search === "string" ? parsed.search : fallback.search,
     };
   } catch {
     return fallback;
@@ -117,7 +121,7 @@ const getInitialFilterValues = () => {
 };
 
 export default function TasksPage() {
-  const initialFilters = getInitialFilterValues();
+  const initialFilters = useMemo(() => getInitialFilterValues(), []);
   const { showAlert } = useAppAlert();
   const hadLoadErrorRef = useRef(false);
   const [page, setPage] = useState(1);
@@ -128,6 +132,8 @@ export default function TasksPage() {
   const [selectedPriorities, setSelectedPriorities] = useState<TaskPriority[]>(initialFilters.priorities);
   const [tagInputValue, setTagInputValue] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>(initialFilters.tags);
+  const [searchValue, setSearchValue] = useState(initialFilters.search);
+  const [debouncedSearchValue, setDebouncedSearchValue] = useState(initialFilters.search);
   const pageSize = 9;
   const navigate = useNavigate();
   const [sortBy, sortOrder] = sortValue.split("_") as ["createdAt" | "deadline" | "priority", "asc" | "desc"];
@@ -166,6 +172,7 @@ export default function TasksPage() {
     statuses: selectedStatuses,
     priorities: selectedPriorities,
     tags: selectedTagIds,
+    search: debouncedSearchValue,
   });
   const tasks = tasksResponse?.items ?? [];
   const total = tasksResponse?.total ?? 0;
@@ -203,15 +210,24 @@ export default function TasksPage() {
   }, [sortValue]);
 
   useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setDebouncedSearchValue(searchValue);
+    }, 400);
+
+    return () => window.clearTimeout(timer);
+  }, [searchValue]);
+
+  useEffect(() => {
     setCookieValue(
       FILTERS_COOKIE_KEY,
       JSON.stringify({
         statuses: selectedStatuses,
         priorities: selectedPriorities,
         tags: selectedTags,
+        search: searchValue,
       })
     );
-  }, [selectedPriorities, selectedStatuses, selectedTags]);
+  }, [searchValue, selectedPriorities, selectedStatuses, selectedTags]);
 
   const toggleStatus = (status: TaskStatus) => {
     setSelectedStatuses((prev) =>
@@ -254,6 +270,20 @@ export default function TasksPage() {
       <Box sx={{ mb: 3, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <Typography variant="h4">Tasks Table</Typography>
+        </Box>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+          <Box sx={{ minWidth: 330, display: "flex", justifyContent: "flex-end" }}>
+            {!isInitialLoading && !hasError && totalPages > 1 && (
+              <Pagination
+                page={page}
+                count={totalPages}
+                color="primary"
+                siblingCount={1}
+                boundaryCount={1}
+                onChange={(_, value) => setPage(value)}
+              />
+            )}
+          </Box>
           {!isInitialLoading && !hasError && (
             <>
               <Tooltip title="Sort by..." arrow>
@@ -293,10 +323,6 @@ export default function TasksPage() {
                   </FormControl>
                 </Box>
               </Menu>
-            </>
-          )}
-          {!isInitialLoading && !hasError && (
-            <>
               <Tooltip title="Filter by..." arrow>
                 <IconButton
                   aria-label="Filter tasks"
@@ -378,30 +404,38 @@ export default function TasksPage() {
             </>
           )}
         </Box>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-          {!isInitialLoading && !hasError && totalPages > 1 && (
-            <Pagination
-              page={page}
-              count={totalPages}
-              color="primary"
-              siblingCount={1}
-              boundaryCount={1}
-              onChange={(_, value) => setPage(value)}
-            />
-          )}
-        </Box>
       </Box>
       <Box sx={{ mb: 3 }}>
         <TextField
           fullWidth
           size="small"
-          placeholder="Search tasks..."
+          placeholder="Search tasks by name..."
+          value={searchValue}
+          onChange={(event) => {
+            setSearchValue(event.target.value);
+            setPage(1);
+          }}
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
                 <SearchIcon fontSize="small" />
               </InputAdornment>
             ),
+            endAdornment: searchValue ? (
+              <InputAdornment position="end">
+                <IconButton
+                  aria-label="Clear search query"
+                  edge="end"
+                  size="small"
+                  onClick={() => {
+                    setSearchValue("");
+                    setPage(1);
+                  }}
+                >
+                  <CloseIcon fontSize="small" />
+                </IconButton>
+              </InputAdornment>
+            ) : null,
           }}
         />
       </Box>

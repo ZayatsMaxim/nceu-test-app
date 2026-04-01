@@ -9,6 +9,7 @@ export type GetTasksParams = {
   statuses?: TaskStatus[];
   priorities?: TaskPriority[];
   tags?: string[];
+  search?: string;
 };
 
 export type PaginatedTasks = {
@@ -29,7 +30,7 @@ export const api = createApi({
   tagTypes: ["Task", "Tag"],
   endpoints: (builder) => ({
     getTasks: builder.query<PaginatedTasks, GetTasksParams>({
-      query: ({ page, limit, sortBy, sortOrder, statuses = [], priorities = [], tags = [] }) => {
+      query: ({ page, limit, sortBy, sortOrder, statuses = [], priorities = [], tags = [], search }) => {
         const searchParams = new URLSearchParams();
         searchParams.set("_page", String(page));
         searchParams.set("_limit", String(limit));
@@ -42,6 +43,9 @@ export const api = createApi({
         if (tags.length > 0) {
           const andRegex = tags.map((tagId) => `(?=.*${escapeRegex(tagId)})`).join("") + ".*";
           searchParams.set("tags_like", andRegex);
+        }
+        if (search && search.trim()) {
+          searchParams.set("title_like", search.trim());
         }
         return {
           url: `/tasks?${searchParams.toString()}`,
