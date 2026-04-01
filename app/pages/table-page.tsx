@@ -20,6 +20,7 @@ import {
 } from "@mui/material";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import CloseIcon from "@mui/icons-material/Close";
+import AddIcon from "@mui/icons-material/Add";
 import SearchIcon from "@mui/icons-material/Search";
 import SortIcon from "@mui/icons-material/Sort";
 import { useMemo, useState } from "react";
@@ -270,6 +271,11 @@ export default function TasksPage() {
       <Box sx={{ mb: 3, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <Typography variant="h4">Tasks Table</Typography>
+          <Tooltip title="Create task" arrow>
+            <IconButton aria-label="Create task" onClick={() => navigate("/task/new")} sx={{ color: "success.main" }}>
+              <AddIcon />
+            </IconButton>
+          </Tooltip>
         </Box>
         <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
           <Box sx={{ minWidth: 330, display: "flex", justifyContent: "flex-end" }}>
@@ -281,6 +287,15 @@ export default function TasksPage() {
                 siblingCount={1}
                 boundaryCount={1}
                 onChange={(_, value) => setPage(value)}
+              sx={{
+                "& .MuiPaginationItem-root.Mui-selected": {
+                  bgcolor: "grey.400",
+                  color: "#fff",
+                },
+                "& .MuiPaginationItem-root.Mui-selected:hover": {
+                  bgcolor: "grey.500",
+                },
+              }}
               />
             )}
           </Box>

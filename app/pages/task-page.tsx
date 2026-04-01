@@ -258,11 +258,13 @@ export default function TaskPage() {
                 </IconButton>
               </Tooltip>
               <Tooltip title="Edit task" arrow>
-                <span>
-                  <IconButton aria-label="Edit task" color="primary" disabled>
-                    <EditIcon />
-                  </IconButton>
-                </span>
+                <IconButton
+                  aria-label="Edit task"
+                  color="primary"
+                  onClick={() => task && navigate(`/task/${task.id}/edit`)}
+                >
+                  <EditIcon />
+                </IconButton>
               </Tooltip>
               <Tooltip title="Delete task" arrow>
                 <IconButton
