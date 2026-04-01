@@ -1,12 +1,12 @@
 "use client";
 
-import { Card, CardContent, Chip, FormControl, MenuItem, Select, Stack, Tooltip, Typography } from "@mui/material";
-import type { SelectChangeEvent } from "@mui/material";
+import { Card, CardContent, Chip, Stack, Tooltip, Typography } from "@mui/material";
 import AccessAlarmIcon from "@mui/icons-material/AccessAlarm";
 import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
 import { useState } from "react";
 import type { Task } from "@/app/entities/types";
-import { useUpdateTaskStatusMutation } from "@/app/store/api";
+import StatusChipSelect, { type StatusChipSelectOption } from "@/app/components/status-chip-select";
+import { useUpdateTaskPriorityMutation, useUpdateTaskStatusMutation } from "@/app/store/api";
 import { useAppAlert } from "@/app/components/alert-provider";
 
 type TaskCardProps = {
@@ -21,22 +21,23 @@ const statusLabelMap: Record<Task["status"], string> = {
   inProgress: "In progress",
   done: "Done",
 };
+const statusOptions: Array<StatusChipSelectOption & { value: Task["status"] }> = [
+  { value: "todo", label: "To do" },
+  { value: "inProgress", label: "In progress", color: "primary.main" },
+  { value: "done", label: "Done", color: "success.main" },
+];
 
-const priorityLabelMap: Record<Task["priority"], string> = {
-  1: "High",
-  2: "Medium",
-  3: "Low",
-};
-
-const priorityColorMap: Record<Task["priority"], "success" | "warning" | "error"> = {
-  1: "error",
-  2: "warning",
-  3: "success",
-};
+const priorityOptions: Array<StatusChipSelectOption & { value: string }> = [
+  { value: "1", label: "High", color: "error.main" },
+  { value: "2", label: "Medium", color: "warning.main" },
+  { value: "3", label: "Low", color: "success.main" },
+];
 
 export default function TaskCard({ task, tagNameById = {}, onClick, onTagClick }: TaskCardProps) {
   const [status, setStatus] = useState<Task["status"]>(task.status);
+  const [priority, setPriority] = useState<Task["priority"]>(task.priority);
   const [updateTaskStatus, { isLoading: isStatusUpdating }] = useUpdateTaskStatusMutation();
+  const [updateTaskPriority, { isLoading: isPriorityUpdating }] = useUpdateTaskPriorityMutation();
   const { showAlert } = useAppAlert();
   
   const deadlineDate = new Date(task.deadline);
@@ -53,8 +54,7 @@ export default function TaskCard({ task, tagNameById = {}, onClick, onTagClick }
   const overdueTooltip = `Task is overdue by ${overdueDays} day(s) since ${overdueDateLabel}`;
   const dueTodayTooltip = `Deadline for this task is today: ${overdueDateLabel}`;
 
-  const handleStatusChange = async (event: SelectChangeEvent<Task["status"]>) => {
-    const nextStatus = event.target.value as Task["status"];
+  const handleStatusChange = async (nextStatus: Task["status"]) => {
     const prevStatus = status;
 
     if (nextStatus === prevStatus) {
@@ -74,6 +74,31 @@ export default function TaskCard({ task, tagNameById = {}, onClick, onTagClick }
       showAlert({
         type: "error",
         message: "Failed to update status. Please try again.",
+      });
+    }
+  };
+
+  const handlePriorityChange = async (nextPriorityValue: string) => {
+    const nextPriority = Number(nextPriorityValue) as Task["priority"];
+    const prevPriority = priority;
+
+    if (nextPriority === prevPriority) {
+      return;
+    }
+
+    setPriority(nextPriority);
+
+    try {
+      await updateTaskPriority({ id: task.id, priority: nextPriority }).unwrap();
+      showAlert({
+        type: "success",
+        message: `Priority updated to "${priorityOptions.find((option) => option.value === nextPriorityValue)?.label ?? nextPriorityValue}".`,
+      });
+    } catch {
+      setPriority(prevPriority);
+      showAlert({
+        type: "error",
+        message: "Failed to update priority. Please try again.",
       });
     }
   };
@@ -153,52 +178,48 @@ export default function TaskCard({ task, tagNameById = {}, onClick, onTagClick }
           <Stack direction="row" alignItems="center" spacing={1}>
             <Typography variant="body2" component="div">
             <strong>Status:</strong>{" "}
-            <FormControl
-              size="small"
-              variant="outlined"
-              sx={{ minWidth: 150 }}
+            <Stack
+              component="span"
               onClick={(event) => event.stopPropagation()}
               onMouseDown={(event) => event.stopPropagation()}
+              sx={{ display: "inline-flex", verticalAlign: "middle" }}
             >
-              <Select
-                size="small"
+              <StatusChipSelect
                 value={status}
-                onChange={handleStatusChange}
+                options={statusOptions}
                 disabled={isStatusUpdating}
-                onClick={(event) => event.stopPropagation()}
-                onMouseDown={(event) => event.stopPropagation()}
-                sx={{
-                  height: 24,
-                  fontSize: "0.8125rem",
-                  "& .MuiSelect-select": {
-                    py: 0,
-                    minHeight: "24px !important",
-                    display: "flex",
-                    alignItems: "center",
-                    fontSize: "0.8125rem",
-                  },
-                }}
-              >
-                <MenuItem value="todo">{statusLabelMap.todo}</MenuItem>
-                <MenuItem value="inProgress">{statusLabelMap.inProgress}</MenuItem>
-                <MenuItem value="done">{statusLabelMap.done}</MenuItem>
-              </Select>
-            </FormControl>
+                onChange={handleStatusChange}
+              />
+            </Stack>
             </Typography>
           </Stack>
           <Typography variant="body2" component="div">
             <strong>Priority:</strong>{" "}
-            <Chip
-              label={priorityLabelMap[task.priority]}
-              size="small"
-              color={priorityColorMap[task.priority]}
-            />
+            <Stack
+              component="span"
+              onClick={(event) => event.stopPropagation()}
+              onMouseDown={(event) => event.stopPropagation()}
+              sx={{ display: "inline-flex", verticalAlign: "middle" }}
+            >
+              <StatusChipSelect
+                value={String(priority)}
+                options={priorityOptions}
+                disabled={isPriorityUpdating}
+                onChange={handlePriorityChange}
+              />
+            </Stack>
           </Typography>
           <Typography variant="body2">
             <strong>Deadline:</strong> {overdueDateLabel}
           </Typography>
 
-          <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+          <Stack
+            direction="row"
+            spacing={1}
+            flexWrap="wrap"
+            useFlexGap
+            sx={{ alignContent: "flex-start", minHeight: 24 }}
+          >
             {task.tags.map((tag) => (
               <Tooltip key={`${task.id}-${tag}`} title="Click to add tag to filter list" arrow>
                 <Chip

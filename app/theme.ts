@@ -27,7 +27,7 @@ export const appTheme = createTheme({
     taskCard: {
       overdue: alpha("#f44336", 0.22),
       dueToday: alpha("#ff9800", 0.22),
-      done: alpha("#2196f3", 0.2),
+      done: alpha("#4caf50", 0.2),
     },
   },
   palette: {

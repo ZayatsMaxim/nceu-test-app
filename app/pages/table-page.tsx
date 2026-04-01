@@ -471,6 +471,8 @@ export default function TasksPage() {
               sm: "repeat(2, minmax(0, 1fr))",
               lg: "repeat(3, minmax(0, 1fr))",
             },
+            transition: "opacity 0.2s ease",
+            opacity: isTasksFetching ? 0.65 : 1,
           }}
         >
           {tasks.map((task) => (
