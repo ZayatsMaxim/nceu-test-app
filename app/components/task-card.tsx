@@ -5,9 +5,14 @@ import AccessAlarmIcon from "@mui/icons-material/AccessAlarm";
 import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
 import { useState } from "react";
 import type { Task } from "@/app/entities/types";
-import StatusChipSelect, { type StatusChipSelectOption } from "@/app/components/status-chip-select";
+import StatusChipSelect from "@/app/components/status-chip-select";
 import { useUpdateTaskPriorityMutation, useUpdateTaskStatusMutation } from "@/app/store/api";
 import { useAppAlert } from "@/app/components/alert-provider";
+import {
+  PRIORITY_CHIP_SELECT_OPTIONS,
+  STATUS_CHIP_SELECT_OPTIONS,
+  statusLabelMap,
+} from "@/app/shared/tasks-list/constants";
 
 type TaskCardProps = {
   task: Task;
@@ -15,23 +20,6 @@ type TaskCardProps = {
   onClick?: () => void;
   onTagClick?: (tag: string) => void;
 };
-
-const statusLabelMap: Record<Task["status"], string> = {
-  todo: "To do",
-  inProgress: "In progress",
-  done: "Done",
-};
-const statusOptions: Array<StatusChipSelectOption & { value: Task["status"] }> = [
-  { value: "todo", label: "To do" },
-  { value: "inProgress", label: "In progress", color: "primary.main" },
-  { value: "done", label: "Done", color: "success.main" },
-];
-
-const priorityOptions: Array<StatusChipSelectOption & { value: string }> = [
-  { value: "1", label: "High", color: "error.main" },
-  { value: "2", label: "Medium", color: "warning.main" },
-  { value: "3", label: "Low", color: "success.main" },
-];
 
 export default function TaskCard({ task, tagNameById = {}, onClick, onTagClick }: TaskCardProps) {
   const [status, setStatus] = useState<Task["status"]>(task.status);
@@ -92,7 +80,7 @@ export default function TaskCard({ task, tagNameById = {}, onClick, onTagClick }
       await updateTaskPriority({ id: task.id, priority: nextPriority }).unwrap();
       showAlert({
         type: "success",
-        message: `Priority updated to "${priorityOptions.find((option) => option.value === nextPriorityValue)?.label ?? nextPriorityValue}".`,
+        message: `Priority updated to "${PRIORITY_CHIP_SELECT_OPTIONS.find((option) => option.value === nextPriorityValue)?.label ?? nextPriorityValue}".`,
       });
     } catch {
       setPriority(prevPriority);
@@ -186,7 +174,7 @@ export default function TaskCard({ task, tagNameById = {}, onClick, onTagClick }
             >
               <StatusChipSelect
                 value={status}
-                options={statusOptions}
+                options={STATUS_CHIP_SELECT_OPTIONS}
                 disabled={isStatusUpdating}
                 onChange={handleStatusChange}
               />
@@ -203,7 +191,7 @@ export default function TaskCard({ task, tagNameById = {}, onClick, onTagClick }
             >
               <StatusChipSelect
                 value={String(priority)}
-                options={priorityOptions}
+                options={PRIORITY_CHIP_SELECT_OPTIONS}
                 disabled={isPriorityUpdating}
                 onChange={handlePriorityChange}
               />

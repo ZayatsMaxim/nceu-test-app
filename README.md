@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## NCEU test app (Tasks)
 
-## Getting Started
+Одностраничное приложение для управления задачами с mock-backend на JSON Server. Клиентская часть на **Next.js (App Router)** и **React**; навигация между экранами — через файловый роутинг Next (`app/**/page.tsx`) и `next/navigation`, без `react-router-dom`.
 
-First, run the development server:
+### Стек
+
+- **Next.js**
+- **React** + **TypeScript**
+- **MUI** (`@mui/material`, Emotion)
+- **react-hook-form** + **zod** + `@hookform/resolvers`
+- **Redux Toolkit** + **RTK Query** (`app/store/api.ts`)
+- **json-server** — REST API поверх `db.json`
+- **react-redux** — провайдер store в `app/providers.tsx`
+
+### Данные (`db.json`)
+
+JSON Server читает `db.json` и отдаёт две сущности.
+
+#### `tasks`
+
+```ts
+{
+  id: string;
+  title: string;
+  description?: string;
+  status: "todo" | "inProgress" | "done";
+  // Числа 1–3: удобно сортировать по приоритету; в UI — High / Medium / Low (см. «Отличия от ТЗ»)
+  priority: 1 | 2 | 3;
+  deadline: string; // "YYYY-MM-DD"
+  tags: string[]; // id тегов
+  createdAt: string; // ISO datetime
+  updatedAt: string; // ISO datetime
+}
+```
+
+#### `tags`
+
+```ts
+{
+  id: string;
+  name: string;
+}
+```
+
+### Запуск
+
+Нужны **два процесса**: API (порт 3001) и Next (порт 3000).
+
+1. Mock-backend:
+
+```bash
+npm run dev:api
+```
+
+Сервер: `http://localhost:3001`.
+
+2. Фронтенд:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Приложение: `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Сборка продакшена:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+### Архитектура (кратко)
 
-To learn more about Next.js, take a look at the following resources:
+| Слой | Что |
+|------|-----|
+| **Роутинг** | Next.js App Router: маршруты = дерево `app/**/page.tsx`. Навигация: `next/link`, `useRouter()` из `next/navigation`. |
+| **Состояние сервера** | RTK Query в [`app/store/api.ts`](app/store/api.ts): задачи (список с фильтрами/пагинацией, одна задача), теги, мутации CRUD и отдельные PATCH для status/priority. |
+| **Redux** | [`app/store/store.ts`](app/store/store.ts) — подключение `api` reducer и middleware. |
+| **UI** | [`app/layout.tsx`](app/layout.tsx) — провайдеры (Redux, MUI, кэш MUI для Next, алерты). |
+| **Страницы** | Список задач — [`app/page.tsx`](app/page.tsx). Детали — [`app/task/[id]/page.tsx`](app/task/[id]/page.tsx). Создание/редактирование — [`app/task/new/page.tsx`](app/task/new/page.tsx), [`app/task/[id]/edit/page.tsx`](app/task/[id]/edit/page.tsx) + общая форма [`app/task/task-form.tsx`](app/task/task-form.tsx). |
+| **Компоненты** | [`app/components/`](app/components/) — карточки, breadcrumbs, алерты и т.д. |
+| **Типы** | [`app/entities/types.ts`](app/entities/types.ts) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Эндпоинты RTK Query (основные): `useGetTasksQuery`, `useGetTaskByIdQuery`, `useCreateTaskMutation`, `useUpdateTaskMutation`, `useDeleteTaskMutation`, `useUpdateTaskStatusMutation`, `useUpdateTaskPriorityMutation`, `useGetTagsQuery`, `useCreateTagMutation`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Соответствие тестовому заданию (функционально)
 
-## Deploy on Vercel
+- CRUD задач, отдельные PATCH для статуса (и приоритета в UI).
+- Главная: карточки, просрочка, быстрый статус, переход на задачу, фильтр по клику на тег, фильтры/поиск/сортировка/пагинация.
+- Страница задачи: детали, удаление с подтверждением, переход к редактированию.
+- Форма: `react-hook-form` + `zod`, поля по ТЗ; теги через Autocomplete с созданием новых.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Отличия от формулировок PDF (согласованные / зафиксированные)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Роутинг**  
+   В ТЗ указан **React Router v6**. В проекте используется **Next.js App Router** (`app/`, динамические сегменты `[id]`, `next/link`, `useRouter`, `useParams`). Пакет `react-router-dom` не используется.
+
+2. **`priority` в модели данных**  
+   В PDF — строки `'low' | 'medium' | 'high'`. В проекте приоритет хранится как **`1 | 2 | 3`**, чтобы **удобно сортировать по приоритету** (числовой порядок = порядок важности: 1 — High, 2 — Medium, 3 — Low). В UI подписи остаются текстовыми. При необходимости строгого совпадения с PDF можно заменить формат в данных и миграцией `db.json`.

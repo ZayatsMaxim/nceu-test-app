@@ -1,7 +1,7 @@
 "use client";
 
 import { Breadcrumbs, Link, Typography } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
+import NextLink from "next/link";
 
 type Crumb = {
   label: string;
@@ -19,7 +19,13 @@ export default function AppBreadcrumbs({ items }: AppBreadcrumbsProps) {
         const isLast = index === items.length - 1;
         if (!isLast && item.to) {
           return (
-            <Link key={`${item.label}-${index}`} component={RouterLink} underline="hover" color="inherit" to={item.to}>
+            <Link
+              key={`${item.label}-${index}`}
+              component={NextLink}
+              underline="hover"
+              color="inherit"
+              href={item.to}
+            >
               {item.label}
             </Link>
           );

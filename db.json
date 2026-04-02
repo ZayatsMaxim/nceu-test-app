@@ -45,8 +45,8 @@
       "id": "CvOtj5S"
     },
     {
-      "name": "New tag",
-      "id": "Wb2VCYZ"
+      "name": "QA",
+      "id": "kBmnwgb"
     }
   ],
   "tasks": [
@@ -82,16 +82,16 @@
     {
       "id": "3",
       "title": "Fix profile avatar upload error",
-      "description": "Investigate 413 response for large files.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.",
+      "description": "Investigate 413 response for large files.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.",
       "status": "inProgress",
       "priority": 2,
-      "deadline": "2026-04-01",
+      "deadline": "2026-05-23",
       "tags": [
         "2",
         "3"
       ],
       "createdAt": "2026-03-02T08:20:00.000Z",
-      "updatedAt": "2026-03-12T12:15:00.000Z"
+      "updatedAt": "2026-04-02T08:43:21.321Z"
     },
     {
       "id": "4",
@@ -1038,16 +1038,18 @@
     {
       "id": "73",
       "title": "Prepare sprint demo slides",
-      "description": "Collect completed stories and prepare demo narration.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible. Keep the summary in one line when possible to simplify quick scanning.\nAdd notes about assumptions and unresolved questions directly in the task.\nClarify acceptance criteria with stakeholders before implementation starts.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task.",
+      "description": "Collect completed stories and prepare demo narration.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible. Keep the summary in one line when possible to simplify quick scanning. Add notes about assumptions and unresolved questions directly in the task.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task.",
       "status": "todo",
       "priority": 2,
       "deadline": "2026-04-02",
       "tags": [
         "7",
-        "9"
+        "9",
+        "10",
+        "kBmnwgb"
       ],
       "createdAt": "2026-03-31T09:00:00.000Z",
-      "updatedAt": "2026-03-31T09:00:00.000Z"
+      "updatedAt": "2026-04-02T08:36:03.248Z"
     },
     {
       "id": "74",
@@ -1083,13 +1085,13 @@
       "description": "Execute smoke scenario set before freeze.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task. Keep the summary in one line when possible to simplify quick scanning.\nClarify acceptance criteria with stakeholders before implementation starts.",
       "status": "inProgress",
       "priority": 2,
-      "deadline": "2026-04-02",
+      "deadline": "2026-04-25",
       "tags": [
         "6",
         "3"
       ],
       "createdAt": "2026-03-31T09:00:00.000Z",
-      "updatedAt": "2026-03-31T09:00:00.000Z"
+      "updatedAt": "2026-04-02T09:33:29.577Z"
     },
     {
       "id": "77",
@@ -1174,6 +1176,19 @@
       "updatedAt": "2026-04-02T08:09:09.350Z",
       "createdAt": "2026-04-02T08:09:09.350Z",
       "id": "mcNE4AK"
+    },
+    {
+      "title": "Test task to check date",
+      "description": "Some desc for this task. I've got no idea what to write down",
+      "status": "todo",
+      "priority": 3,
+      "deadline": "2026-08-16",
+      "tags": [
+        "7"
+      ],
+      "updatedAt": "2026-04-02T09:15:12.555Z",
+      "createdAt": "2026-04-02T09:15:12.555Z",
+      "id": "oPROu2l"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

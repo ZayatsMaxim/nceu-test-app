@@ -28,7 +28,7 @@ import { useMemo, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import AppBreadcrumbs from "@/app/components/app-breadcrumbs";
 import { useAppAlert } from "@/app/components/alert-provider";
@@ -41,23 +41,22 @@ import {
   useGetTagsQuery,
   useUpdateTaskMutation,
 } from "@/app/store/api";
-import type { Tag, TaskPriority, TaskStatus } from "@/app/entities/types";
+import type { Tag, TaskPriority } from "@/app/entities/types";
+import {
+  PRIORITY_RADIO_OPTIONS,
+  STATUS_OPTIONS,
+  TASK_STATUS_VALUES,
+  statusLabelMap,
+} from "@/app/shared/tasks-list/constants";
 
 type TaskFormPageProps = {
   mode: "create" | "edit";
 };
 
-const statusOptions: TaskStatus[] = ["todo", "inProgress", "done"];
-const priorityRadioOptions: Array<{ value: TaskPriority; label: string }> = [
-  { value: 1, label: "High" },
-  { value: 2, label: "Medium" },
-  { value: 3, label: "Low" },
-];
-
 const formSchema = z.object({
   title: z.string().min(5, "Title is required (min 5 characters)"),
   description: z.string().max(500, "Description must be at most 500 characters").optional(),
-  status: z.enum(["todo", "inProgress", "done"]),
+  status: z.enum(TASK_STATUS_VALUES),
   priority: z.number().int(),
   deadline: z
     .string()
@@ -73,10 +72,11 @@ const formSchema = z.object({
 type TaskFormValues = z.infer<typeof formSchema>;
 
 export default function TaskFormPage({ mode }: TaskFormPageProps) {
-  const navigate = useNavigate();
-  const { id } = useParams();
+  const router = useRouter();
+  const params = useParams();
+  const paramId = typeof params.id === "string" ? params.id : params.id?.[0];
   const isEdit = mode === "edit";
-  const taskId = isEdit ? id : undefined;
+  const taskId = isEdit ? paramId : undefined;
   const { showAlert } = useAppAlert();
 
   const {
@@ -174,7 +174,7 @@ export default function TaskFormPage({ mode }: TaskFormPageProps) {
         message: isEdit ? "Task updated successfully." : "Task created successfully.",
       });
 
-      navigate(`/task/${saved.id}`);
+      router.push(`/task/${saved.id}`);
     } catch {
       showAlert({
         type: "error",
@@ -189,7 +189,7 @@ export default function TaskFormPage({ mode }: TaskFormPageProps) {
         items={[
           { label: "Home", to: "/" },
           { label: "Tasks", to: "/" },
-          ...(isEdit ? [{ label: `Task ${id}`, to: `/task/${id}` }] : []),
+          ...(isEdit && paramId ? [{ label: `Task ${paramId}`, to: `/task/${paramId}` }] : []),
           { label: isEdit ? "Edit task" : "Create task" },
         ]}
       />
@@ -218,7 +218,7 @@ export default function TaskFormPage({ mode }: TaskFormPageProps) {
           <Typography color="error" sx={{ mb: 2 }}>
             Failed to load form data.
           </Typography>
-          <Button variant="contained" onClick={() => navigate("/")}>
+          <Button variant="contained" onClick={() => router.push("/")}>
             Back to tasks
           </Button>
         </Box>
@@ -288,9 +288,9 @@ export default function TaskFormPage({ mode }: TaskFormPageProps) {
                             value={field.value}
                             onChange={field.onChange}
                           >
-                            {statusOptions.map((s) => (
+                            {STATUS_OPTIONS.map((s) => (
                               <MenuItem key={s} value={s}>
-                                {s === "todo" ? "To do" : s === "inProgress" ? "In progress" : "Done"}
+                                {statusLabelMap[s]}
                               </MenuItem>
                             ))}
                           </Select>
@@ -312,7 +312,7 @@ export default function TaskFormPage({ mode }: TaskFormPageProps) {
                             value={field.value}
                             onChange={(e) => field.onChange(Number(e.target.value))}
                           >
-                            {priorityRadioOptions.map((p) => (
+                            {PRIORITY_RADIO_OPTIONS.map((p) => (
                               <FormControlLabel
                                 key={p.value}
                                 value={p.value}
@@ -437,7 +437,9 @@ export default function TaskFormPage({ mode }: TaskFormPageProps) {
                   <span>
                     <IconButton
                       aria-label="Cancel"
-                      onClick={() => navigate(isEdit ? `/task/${taskId}` : "/")}
+                      onClick={() =>
+                        router.push(isEdit ? `/task/${taskId}` : "/")
+                      }
                       disabled={isMutating}
                     >
                       <CloseIcon />
