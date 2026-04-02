@@ -31,6 +31,23 @@ export type DeleteTaskPayload = {
   id: string;
 };
 
+export type CreateTaskPayload = Omit<Task, "id">;
+
+export type CreateTagPayload = {
+  name: string;
+};
+
+export type UpdateTaskPayload = {
+  id: string;
+  title: string;
+  description?: string;
+  status: TaskStatus;
+  priority: TaskPriority;
+  deadline: string;
+  tags: string[];
+  updatedAt: string;
+};
+
 const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export const api = createApi({
@@ -103,6 +120,25 @@ export const api = createApi({
         { type: "Task", id: "LIST" },
       ],
     }),
+    createTask: builder.mutation<Task, CreateTaskPayload>({
+      query: (payload) => ({
+        url: "/tasks",
+        method: "POST",
+        body: payload,
+      }),
+      invalidatesTags: [{ type: "Task", id: "LIST" }],
+    }),
+    updateTask: builder.mutation<Task, UpdateTaskPayload>({
+      query: ({ id, ...payload }) => ({
+        url: `/tasks/${id}`,
+        method: "PATCH",
+        body: payload,
+      }),
+      invalidatesTags: (_result, _error, { id }) => [
+        { type: "Task", id },
+        { type: "Task", id: "LIST" },
+      ],
+    }),
     deleteTask: builder.mutation<void, DeleteTaskPayload>({
       query: ({ id }) => ({
         url: `/tasks/${id}`,
@@ -112,6 +148,14 @@ export const api = createApi({
         { type: "Task", id },
         { type: "Task", id: "LIST" },
       ],
+    }),
+    createTag: builder.mutation<Tag, CreateTagPayload>({
+      query: (payload) => ({
+        url: "/tags",
+        method: "POST",
+        body: payload,
+      }),
+      invalidatesTags: [{ type: "Tag", id: "LIST" }],
     }),
 
     getTags: builder.query<Tag[], void>({
@@ -133,6 +177,9 @@ export const {
   useGetTaskByIdQuery,
   useUpdateTaskStatusMutation,
   useUpdateTaskPriorityMutation,
+  useCreateTaskMutation,
+  useUpdateTaskMutation,
   useDeleteTaskMutation,
   useGetTagsQuery,
+  useCreateTagMutation,
 } = api;

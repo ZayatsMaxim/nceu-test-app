@@ -4,7 +4,7 @@ import "./globals.css";
 import Providers from "@/app/providers";
 
 export const metadata: Metadata = {
-  title: "App",
+  title: "NCEU test app",
   description: "Clean start screen",
 };
 

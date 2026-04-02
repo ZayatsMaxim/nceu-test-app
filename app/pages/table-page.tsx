@@ -1,9 +1,9 @@
 "use client";
 
 import {
+  Autocomplete,
   Box,
   Button,
-  Chip,
   Container,
   Divider,
   FormControl,
@@ -131,7 +131,6 @@ export default function TasksPage() {
   const [filterMenuAnchorEl, setFilterMenuAnchorEl] = useState<null | HTMLElement>(null);
   const [selectedStatuses, setSelectedStatuses] = useState<TaskStatus[]>(initialFilters.statuses);
   const [selectedPriorities, setSelectedPriorities] = useState<TaskPriority[]>(initialFilters.priorities);
-  const [tagInputValue, setTagInputValue] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>(initialFilters.tags);
   const [searchValue, setSearchValue] = useState(initialFilters.search);
   const [debouncedSearchValue, setDebouncedSearchValue] = useState(initialFilters.search);
@@ -159,6 +158,14 @@ export default function TasksPage() {
       .map((tag) => tag.id);
 
     return ids.length > 0 ? ids : ["__no_match__"];
+  }, [selectedTags, tags]);
+
+  const selectedTagOptions = useMemo(() => {
+    const normalized = selectedTags.map((t) => t.trim().toLowerCase());
+    return tags.filter(
+      (tag) =>
+        normalized.includes(tag.id.toLowerCase()) || normalized.includes(tag.name.toLowerCase())
+    );
   }, [selectedTags, tags]);
   const {
     data: tasksResponse,
@@ -241,22 +248,6 @@ export default function TasksPage() {
     setSelectedPriorities((prev) =>
       prev.includes(priority) ? prev.filter((item) => item !== priority) : [...prev, priority]
     );
-    setPage(1);
-  };
-
-  const addTagFilter = () => {
-    const nextTag = tagInputValue.trim();
-    if (!nextTag) {
-      return;
-    }
-
-    setSelectedTags((prev) => (prev.includes(nextTag) ? prev : [...prev, nextTag]));
-    setTagInputValue("");
-    setPage(1);
-  };
-
-  const removeTagFilter = (tagToRemove: string) => {
-    setSelectedTags((prev) => prev.filter((tag) => tag !== tagToRemove));
     setPage(1);
   };
 
@@ -389,31 +380,29 @@ export default function TasksPage() {
                   <Typography variant="subtitle2" sx={{ mb: 1.5 }}>
                     Filter by tags
                   </Typography>
-                  <TextField
-                    fullWidth
+                  <Autocomplete
+                    multiple
+                    disableCloseOnSelect
                     size="small"
-                    placeholder="Type a tag and press Enter"
-                    value={tagInputValue}
-                    onChange={(event) => setTagInputValue(event.target.value)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter") {
-                        event.preventDefault();
-                        addTagFilter();
-                      }
+                    options={tags}
+                    value={selectedTagOptions}
+                    loading={isTagsLoading}
+                    getOptionLabel={(option) => option.name}
+                    isOptionEqualToValue={(opt, val) => opt.id === val.id}
+                    onChange={(_event, newValue) => {
+                      const next = newValue.map((t) => t.name);
+                      setSelectedTags(Array.from(new Set(next)));
+                      setPage(1);
                     }}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        placeholder="Select tags"
+                        label="Tags"
+                        sx={{ minWidth: 0 }}
+                      />
+                    )}
                   />
-                  {selectedTags.length > 0 && (
-                    <Box sx={{ mt: 1.5, display: "flex", flexWrap: "wrap", gap: 1 }}>
-                      {selectedTags.map((tag) => (
-                        <Chip
-                          key={tag}
-                          label={tag}
-                          size="small"
-                          onDelete={() => removeTagFilter(tag)}
-                        />
-                      ))}
-                    </Box>
-                  )}
                 </Box>
               </Menu>
             </>

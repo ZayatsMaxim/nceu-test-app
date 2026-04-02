@@ -39,6 +39,14 @@
     {
       "id": "10",
       "name": "Research"
+    },
+    {
+      "name": "UI",
+      "id": "CvOtj5S"
+    },
+    {
+      "name": "New tag",
+      "id": "Wb2VCYZ"
     }
   ],
   "tasks": [
@@ -60,16 +68,16 @@
     {
       "id": "2",
       "title": "Implement JWT refresh flow",
-      "description": "Add token refresh endpoint integration.\nHandle expired access token scenario.\nRetry failed request after refresh.\nStore refreshed token pair safely.\nAdd fallback redirect to login on refresh failure.",
+      "description": "Add token refresh endpoint integration.\nHandle expired access token scenario.\nRetry failed request after refresh.\nStore refreshed token pair safely.\nAdd fallback redirect to login on refresh failure.\nTest change. I did by myself! Hi!",
       "status": "inProgress",
-      "priority": 1,
-      "deadline": "2026-03-30",
+      "priority": 2,
+      "deadline": "2026-04-30",
       "tags": [
         "2",
         "4"
       ],
       "createdAt": "2026-03-01T10:00:00.000Z",
-      "updatedAt": "2026-03-10T08:30:00.000Z"
+      "updatedAt": "2026-04-02T07:12:40.689Z"
     },
     {
       "id": "3",
@@ -87,18 +95,19 @@
     },
     {
       "id": "4",
-      "title": "Add forgot password form",
-      "description": "Create UI and validation for reset request.\nConnect form to reset endpoint.\nShow success banner after submit.\nHandle validation errors from server.\nAdd loading and disabled states for submit button.",
+      "title": "Add forgot password form - UPDATED",
+      "description": "Create UI and validation for reset request.\nConnect form to reset endpoint.\nShow success banner after submit.\nHandle validation errors from server.\nAdd loading and disabled states for submit button.\nRedacted",
       "status": "inProgress",
-      "priority": 2,
+      "priority": 3,
       "deadline": "2026-04-06",
       "tags": [
         "1",
         "4",
-        "9"
+        "9",
+        "CvOtj5S"
       ],
       "createdAt": "2026-03-02T10:10:00.000Z",
-      "updatedAt": "2026-03-02T10:10:00.000Z"
+      "updatedAt": "2026-04-02T07:52:19.938Z"
     },
     {
       "id": "5",
@@ -330,13 +339,13 @@
       "description": "Support quick add and quick search.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.",
       "status": "inProgress",
       "priority": 2,
-      "deadline": "2026-04-01",
+      "deadline": "2026-04-07",
       "tags": [
         "1",
         "9"
       ],
       "createdAt": "2026-03-11T08:55:00.000Z",
-      "updatedAt": "2026-03-28T16:20:00.000Z"
+      "updatedAt": "2026-04-02T07:59:52.840Z"
     },
     {
       "id": "22",
@@ -1137,6 +1146,34 @@
       ],
       "createdAt": "2026-04-01T21:19:52.140Z",
       "updatedAt": "2026-04-01T21:19:52.140Z"
+    },
+    {
+      "title": "testsetsetsetset",
+      "description": "setsetsetsetsetsetset",
+      "status": "todo",
+      "priority": 1,
+      "deadline": "2026-04-12",
+      "tags": [
+        "1"
+      ],
+      "updatedAt": "2026-04-02T07:33:00.134Z",
+      "createdAt": "2026-04-02T07:33:00.134Z",
+      "id": "md49HPe"
+    },
+    {
+      "title": "Repaint some buttons",
+      "description": "Because that is what frontend-developers are supposed to do...",
+      "status": "todo",
+      "priority": 3,
+      "deadline": "2026-04-30",
+      "tags": [
+        "Wb2VCYZ",
+        "1",
+        "4"
+      ],
+      "updatedAt": "2026-04-02T08:09:09.350Z",
+      "createdAt": "2026-04-02T08:09:09.350Z",
+      "id": "mcNE4AK"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
