@@ -1,20 +1,28 @@
 ## NCEU test app (Tasks)
 
-Одностраничное приложение для управления задачами с mock-backend на JSON Server. Клиентская часть на **Next.js (App Router)** и **React**; навигация между экранами — через файловый роутинг Next (`app/**/page.tsx`) и `next/navigation`, без `react-router-dom`.
+Приложение для управления задачами с mock-backend на **JSON Server**. Клиент на **Next.js (App Router)** и **React**; маршруты — `app/**/page.tsx`, навигация через `next/navigation` (без `react-router-dom`).
 
 ### Стек
 
-- **Next.js**
+- **Next.js** (App Router)
 - **React** + **TypeScript**
-- **MUI** (`@mui/material`, Emotion)
+- **MUI** (`@mui/material`, Emotion), `@mui/material-nextjs` для App Router
 - **react-hook-form** + **zod** + `@hookform/resolvers`
 - **Redux Toolkit** + **RTK Query** (`app/store/api.ts`)
-- **json-server** — REST API поверх `db.json`
-- **react-redux** — провайдер store в `app/providers.tsx`
+- **json-server** — REST поверх `db.json`
+- **Vitest** + **Testing Library** — тесты в `tests/`
+
+### Переменные окружения
+
+Скопируйте `.env.example` в `.env.local` и при необходимости измените URL API:
+
+| Переменная | Назначение |
+|------------|------------|
+| `NEXT_PUBLIC_API_URL` | Базовый URL бэкенда (без завершающего `/`). По умолчанию `http://localhost:3001`. |
 
 ### Данные (`db.json`)
 
-JSON Server читает `db.json` и отдаёт две сущности.
+JSON Server читает `db.json` и отдаёт сущности `tasks` и `tags`.
 
 #### `tasks`
 
@@ -24,12 +32,11 @@ JSON Server читает `db.json` и отдаёт две сущности.
   title: string;
   description?: string;
   status: "todo" | "inProgress" | "done";
-  // Числа 1–3: удобно сортировать по приоритету; в UI — High / Medium / Low (см. «Отличия от ТЗ»)
-  priority: 1 | 2 | 3;
+  priority: "low" | "medium" | "high";
   deadline: string; // "YYYY-MM-DD"
-  tags: string[]; // id тегов
-  createdAt: string; // ISO datetime
-  updatedAt: string; // ISO datetime
+  tags: string[];   // id тегов
+  createdAt: string;
+  updatedAt: string;
 }
 ```
 
@@ -44,15 +51,15 @@ JSON Server читает `db.json` и отдаёт две сущности.
 
 ### Запуск
 
-Нужны **два процесса**: API (порт 3001) и Next (порт 3000).
+Нужны **два процесса**: API (порт **3001**) и Next (порт **3000**).
 
-1. Mock-backend:
+1. Mock API:
 
 ```bash
-npm run dev:api
+npm run api
 ```
 
-Сервер: `http://localhost:3001`.
+Сервер: `http://localhost:3001` (watch на изменения `db.json`).
 
 2. Фронтенд:
 
@@ -62,38 +69,52 @@ npm run dev
 
 Приложение: `http://localhost:3000`.
 
-Сборка продакшена:
+Сборка и прод:
 
 ```bash
 npm run build
 npm start
 ```
 
+### Тесты
+
+```bash
+npm test        # один прогон
+npm run test:watch  # watch-режим
+```
+
+Тесты лежат в `tests/` (хуки, утилиты, отдельные компоненты). Исходники импортируются через алиас `@/`.
+
+### API списка задач (RTK Query → json-server)
+
+Фронт формирует запрос к `/tasks` с параметрами пагинации (`_page`, `_limit`), сортировки (`_sort`, `_order`), фильтров по статусу/приоритету (`status`, `priority`), поиска по заголовку (`title_like`).
+
+Фильтр по тегам: для каждого id тега добавляется параметр **`tags_like=<id>`** — так ведёт себя [json-server](https://github.com/typicode/json-server) для поля-массива (`tags` приводится к строке и проверяется регулярным выражением). Несколько `tags_like` в одном запросе дают **объединение по ИЛИ** (задача подходит, если совпадает любой из выбранных тегов). Для продакшен-API при замене json-server контракт запроса можно изменить на стороне бэкенда.
+
 ### Архитектура (кратко)
 
 | Слой | Что |
 |------|-----|
-| **Роутинг** | Next.js App Router: маршруты = дерево `app/**/page.tsx`. Навигация: `next/link`, `useRouter()` из `next/navigation`. |
-| **Состояние сервера** | RTK Query в [`app/store/api.ts`](app/store/api.ts): задачи (список с фильтрами/пагинацией, одна задача), теги, мутации CRUD и отдельные PATCH для status/priority. |
-| **Redux** | [`app/store/store.ts`](app/store/store.ts) — подключение `api` reducer и middleware. |
-| **UI** | [`app/layout.tsx`](app/layout.tsx) — провайдеры (Redux, MUI, кэш MUI для Next, алерты). |
-| **Страницы** | Список задач — [`app/page.tsx`](app/page.tsx). Детали — [`app/task/[id]/page.tsx`](app/task/[id]/page.tsx). Создание/редактирование — [`app/task/new/page.tsx`](app/task/new/page.tsx), [`app/task/[id]/edit/page.tsx`](app/task/[id]/edit/page.tsx) + общая форма [`app/task/task-form.tsx`](app/task/task-form.tsx). |
-| **Компоненты** | [`app/components/`](app/components/) — карточки, breadcrumbs, алерты и т.д. |
+| **Роутинг** | Next.js App Router: `app/**/page.tsx`, `next/link`, `useRouter`, `useParams`. |
+| **Состояние сервера** | RTK Query в [`app/store/api.ts`](app/store/api.ts): задачи (список с фильтрами/пагинацией, одна задача), теги, CRUD и PATCH статуса/приоритета. |
+| **Redux** | [`app/store/store.ts`](app/store/store.ts) — reducer и middleware API. |
+| **UI** | [`app/layout.tsx`](app/layout.tsx) — Redux, MUI, кэш MUI для Next, алерты. |
+| **Обработка ошибок** | [`app/error.tsx`](app/error.tsx), [`app/not-found.tsx`](app/not-found.tsx), [`app/global-error.tsx`](app/global-error.tsx) — границы ошибок App Router. |
+| **Страницы** | Список — [`app/page.tsx`](app/page.tsx). Детали — [`app/task/[id]/page.tsx`](app/task/[id]/page.tsx). Создание/редактирование — [`app/task/new/page.tsx`](app/task/new/page.tsx), [`app/task/[id]/edit/page.tsx`](app/task/[id]/edit/page.tsx) + [`app/task/task-form.tsx`](app/task/task-form.tsx). |
+| **Компоненты** | [`app/components/`](app/components/) |
+| **Общая логика** | [`app/shared/`](app/shared/) — константы, хуки (`lib/`, cookies, дедлайны). |
 | **Типы** | [`app/entities/types.ts`](app/entities/types.ts) |
 
-Эндпоинты RTK Query (основные): `useGetTasksQuery`, `useGetTaskByIdQuery`, `useCreateTaskMutation`, `useUpdateTaskMutation`, `useDeleteTaskMutation`, `useUpdateTaskStatusMutation`, `useUpdateTaskPriorityMutation`, `useGetTagsQuery`, `useCreateTagMutation`.
+Эндпоинты RTK Query: `useGetTasksQuery`, `useGetTaskByIdQuery`, `useCreateTaskMutation`, `useUpdateTaskMutation`, `useDeleteTaskMutation`, `useUpdateTaskStatusMutation`, `useUpdateTaskPriorityMutation`, `useGetTagsQuery`, `useCreateTagMutation`.
 
 ### Соответствие тестовому заданию (функционально)
 
-- CRUD задач, отдельные PATCH для статуса (и приоритета в UI).
-- Главная: карточки, просрочка, быстрый статус, переход на задачу, фильтр по клику на тег, фильтры/поиск/сортировка/пагинация.
-- Страница задачи: детали, удаление с подтверждением, переход к редактированию.
+- CRUD задач, быстрые PATCH статуса и приоритета.
+- Главная: карточки, просрочка, фильтры по статусу/приоритету/тегам, поиск, сортировка, пагинация; клик по тегу на карточке добавляет в фильтр.
+- Страница задачи: детали, удаление с подтверждением, редактирование.
 - Форма: `react-hook-form` + `zod`, поля по ТЗ; теги через Autocomplete с созданием новых.
 
-### Отличия от формулировок PDF (согласованные / зафиксированные)
+### Отличия от формулировок PDF (согласованные)
 
-1. **Роутинг**  
-   В ТЗ указан **React Router v6**. В проекте используется **Next.js App Router** (`app/`, динамические сегменты `[id]`, `next/link`, `useRouter`, `useParams`). Пакет `react-router-dom` не используется.
-
-2. **`priority` в модели данных**  
-   В PDF — строки `'low' | 'medium' | 'high'`. В проекте приоритет хранится как **`1 | 2 | 3`**, чтобы **удобно сортировать по приоритету** (числовой порядок = порядок важности: 1 — High, 2 — Medium, 3 — Low). В UI подписи остаются текстовыми. При необходимости строгого совпадения с PDF можно заменить формат в данных и миграцией `db.json`.
+**Роутинг**  
+В ТЗ указан **React Router v6**. В проекте используется **Next.js App Router**; `react-router-dom` не подключён.

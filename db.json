@@ -55,7 +55,7 @@
       "title": "Design login page layout",
       "description": "Prepare responsive structure for the login screen.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible. Keep the summary in one line when possible to simplify quick scanning.\nAdd notes about assumptions and unresolved questions directly in the task.",
       "status": "done",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-03-28",
       "tags": [
         "1",
@@ -70,7 +70,7 @@
       "title": "Implement JWT refresh flow",
       "description": "Add token refresh endpoint integration.\nHandle expired access token scenario.\nRetry failed request after refresh.\nStore refreshed token pair safely.\nAdd fallback redirect to login on refresh failure.\nTest change. I did by myself! Hi!",
       "status": "inProgress",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-30",
       "tags": [
         "2",
@@ -84,7 +84,7 @@
       "title": "Fix profile avatar upload error",
       "description": "Investigate 413 response for large files.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.",
       "status": "inProgress",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-05-23",
       "tags": [
         "2",
@@ -97,9 +97,9 @@
       "id": "4",
       "title": "Add forgot password form - UPDATED",
       "description": "Create UI and validation for reset request.\nConnect form to reset endpoint.\nShow success banner after submit.\nHandle validation errors from server.\nAdd loading and disabled states for submit button.\nRedacted",
-      "status": "inProgress",
-      "priority": 3,
-      "deadline": "2026-04-06",
+      "status": "todo",
+      "priority": "low",
+      "deadline": "2026-04-03",
       "tags": [
         "1",
         "4",
@@ -107,14 +107,14 @@
         "CvOtj5S"
       ],
       "createdAt": "2026-03-02T10:10:00.000Z",
-      "updatedAt": "2026-04-02T07:52:19.938Z"
+      "updatedAt": "2026-04-03T09:52:36.227Z"
     },
     {
       "id": "5",
       "title": "Refactor auth middleware",
       "description": "Split middleware by domain responsibilities.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.",
       "status": "inProgress",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-04-08",
       "tags": [
         "2",
@@ -128,7 +128,7 @@
       "title": "Write unit tests for auth hooks",
       "description": "Cover success and error branches.\nMock network failures in test doubles.\nVerify retries and cancellation behavior.\nCheck token parsing edge cases.\nEnsure consistent hook return shape.",
       "status": "todo",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-10",
       "tags": [
         "1",
@@ -142,7 +142,7 @@
       "title": "Document API authentication",
       "description": "Add examples for token exchange.\nAdd notes about assumptions and unresolved questions directly in the task.\nClarify acceptance criteria with stakeholders before implementation starts. Keep the summary in one line when possible to simplify quick scanning.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task.",
       "status": "done",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-03-22",
       "tags": [
         "7",
@@ -153,24 +153,24 @@
     },
     {
       "id": "8",
-      "title": "Configure CI lint pipeline",
+      "title": "Configure CI lint pipeline - UPDATED",
       "description": "Run lint and typecheck on pull requests.\nAdd caching for node modules.\nParallelize lint and typecheck jobs.\nFail build on warnings for critical paths.\nPost concise status summary to PR.",
       "status": "inProgress",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-03-31",
       "tags": [
         "8",
         "6"
       ],
       "createdAt": "2026-03-04T12:00:00.000Z",
-      "updatedAt": "2026-03-19T07:50:00.000Z"
+      "updatedAt": "2026-04-03T11:21:38.189Z"
     },
     {
       "id": "9",
       "title": "Research accessibility audit tools",
       "description": "Compare axe-core and lighthouse workflows.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.",
       "status": "todo",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-04-14",
       "tags": [
         "10",
@@ -184,7 +184,7 @@
       "title": "Create onboarding checklist",
       "description": "Prepare first-week tasks for new developers.\nClarify acceptance criteria with stakeholders before implementation starts.\nCoordinate with QA to prepare a focused regression checklist for this item. Keep the summary in one line when possible to simplify quick scanning.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task.\nClarify acceptance criteria with stakeholders before implementation starts.\nCoordinate with QA to prepare a focused regression checklist for this item.",
       "status": "done",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-03-25",
       "tags": [
         "7",
@@ -198,7 +198,7 @@
       "title": "Build dashboard summary cards",
       "description": "Show totals for active and completed tasks.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.",
       "status": "done",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-03-31",
       "tags": [
         "1",
@@ -211,7 +211,7 @@
       "id": "12",
       "title": "Optimize task list query",
       "status": "todo",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-04-18",
       "tags": [
         "2",
@@ -226,7 +226,7 @@
       "title": "Fix sorting by deadline bug",
       "description": "Correct comparator for date strings.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible. Keep the summary in one line when possible to simplify quick scanning.\nAdd notes about assumptions and unresolved questions directly in the task.\nClarify acceptance criteria with stakeholders before implementation starts.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task.",
       "status": "done",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-03-24",
       "tags": [
         "3",
@@ -240,7 +240,7 @@
       "title": "Add task duplication feature",
       "description": "Break the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.",
       "status": "todo",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-19",
       "tags": [
         "4",
@@ -253,22 +253,22 @@
       "id": "15",
       "title": "Refactor task card component",
       "description": "Split visual and container logic.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.",
-      "status": "inProgress",
-      "priority": 2,
+      "status": "todo",
+      "priority": "high",
       "deadline": "2026-04-20",
       "tags": [
         "5",
         "1"
       ],
       "createdAt": "2026-03-08T08:40:00.000Z",
-      "updatedAt": "2026-03-24T11:45:00.000Z"
+      "updatedAt": "2026-04-02T19:09:10.330Z"
     },
     {
       "id": "16",
       "title": "Write integration tests for filters",
       "description": "Cover status, priority, and tag filters.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task. Keep the summary in one line when possible to simplify quick scanning.\nClarify acceptance criteria with stakeholders before implementation starts.",
       "status": "todo",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-21",
       "tags": [
         "6",
@@ -282,7 +282,7 @@
       "title": "Update project README setup",
       "description": "Describe local run with JSON Server.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.",
       "status": "done",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-03-28",
       "tags": [
         "7",
@@ -296,7 +296,7 @@
       "title": "Create staging deployment script",
       "description": "Add one-command deploy for staging.\nValidate environment variables before deploy.\nRun migrations conditionally.\nPrint deployment summary in terminal.\nSend notification to team channel on success.",
       "status": "inProgress",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-04-22",
       "tags": [
         "8",
@@ -310,7 +310,7 @@
       "title": "Research state normalization",
       "description": "Evaluate keeping tags by id dictionary.\nAdd notes about assumptions and unresolved questions directly in the task.\nClarify acceptance criteria with stakeholders before implementation starts. Keep the summary in one line when possible to simplify quick scanning.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible.",
       "status": "todo",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-04-23",
       "tags": [
         "10",
@@ -324,7 +324,7 @@
       "title": "Improve empty state copy",
       "description": "Make messaging clearer for first-time users.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.",
       "status": "done",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-03-29",
       "tags": [
         "9",
@@ -338,7 +338,7 @@
       "title": "Implement keyboard shortcuts",
       "description": "Support quick add and quick search.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.",
       "status": "inProgress",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-07",
       "tags": [
         "1",
@@ -352,7 +352,7 @@
       "title": "Add rate limiting to API",
       "description": "Protect task endpoints from abuse.\nAdd IP-based bucket strategy.\nDefine limits per endpoint group.\nReturn clear headers for remaining quota.\nDocument behavior for blocked requests.",
       "status": "todo",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-04-25",
       "tags": [
         "2",
@@ -366,7 +366,7 @@
       "title": "Fix duplicate tag selection issue",
       "description": "Prevent duplicate values in autocomplete.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.",
       "status": "done",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-03-30",
       "tags": [
         "3",
@@ -380,7 +380,7 @@
       "id": "24",
       "title": "Create bulk edit for tasks",
       "status": "todo",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-04-26",
       "tags": [
         "4",
@@ -395,7 +395,7 @@
       "title": "Refactor API error handler",
       "description": "Standardize shape for client errors.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible. Keep the summary in one line when possible to simplify quick scanning.\nAdd notes about assumptions and unresolved questions directly in the task.\nClarify acceptance criteria with stakeholders before implementation starts.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible.",
       "status": "inProgress",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-04-27",
       "tags": [
         "5",
@@ -409,7 +409,7 @@
       "title": "Add component snapshot tests",
       "description": "Break the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.",
       "status": "todo",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-04-28",
       "tags": [
         "6",
@@ -423,7 +423,7 @@
       "title": "Write docs for contribution flow",
       "description": "Describe branches, checks, and reviews.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.",
       "status": "done",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-03-31",
       "tags": [
         "7",
@@ -437,7 +437,7 @@
       "title": "Add Dockerfile for frontend",
       "description": "Package app for repeatable deployment.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task. Keep the summary in one line when possible to simplify quick scanning.\nClarify acceptance criteria with stakeholders before implementation starts.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task.\nClarify acceptance criteria with stakeholders before implementation starts.",
       "status": "inProgress",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-29",
       "tags": [
         "8",
@@ -451,7 +451,7 @@
       "title": "Research pagination strategies",
       "description": "Compare offset and cursor implementation.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.",
       "status": "todo",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-30",
       "tags": [
         "10",
@@ -465,7 +465,7 @@
       "title": "Improve color contrast in badges",
       "description": "Update status palette for accessibility.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.",
       "status": "done",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-01",
       "tags": [
         "9",
@@ -479,7 +479,7 @@
       "title": "Implement calendar view toggle",
       "description": "Display tasks grouped by due date.\nAdd notes about assumptions and unresolved questions directly in the task.\nClarify acceptance criteria with stakeholders before implementation starts. Keep the summary in one line when possible to simplify quick scanning.\nCoordinate with QA to prepare a focused regression checklist for this item.",
       "status": "inProgress",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-05-02",
       "tags": [
         "1",
@@ -493,7 +493,7 @@
       "title": "Add backend health endpoint",
       "description": "Return dependencies and uptime info.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.",
       "status": "todo",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-05-03",
       "tags": [
         "2",
@@ -507,7 +507,7 @@
       "title": "Fix stale cache after task update",
       "description": "Invalidate related list and detail queries.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.",
       "status": "done",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-04-02",
       "tags": [
         "3",
@@ -521,7 +521,7 @@
       "title": "Create recurring task prototype",
       "description": "Draft weekly recurrence rules.\nClarify acceptance criteria with stakeholders before implementation starts.\nCoordinate with QA to prepare a focused regression checklist for this item. Keep the summary in one line when possible to simplify quick scanning.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task.",
       "status": "todo",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-05-04",
       "tags": [
         "4",
@@ -531,25 +531,11 @@
       "updatedAt": "2026-03-17T14:10:00.000Z"
     },
     {
-      "id": "35",
-      "title": "Refactor date utility helpers",
-      "description": "Unify timezone handling in one module.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.",
-      "status": "inProgress",
-      "priority": 2,
-      "deadline": "2026-05-05",
-      "tags": [
-        "5",
-        "1"
-      ],
-      "createdAt": "2026-03-18T08:30:00.000Z",
-      "updatedAt": "2026-03-31T16:05:00.000Z"
-    },
-    {
       "id": "36",
       "title": "Add e2e tests for CRUD flow",
       "description": "Cover create, edit, status patch, delete.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.",
       "status": "todo",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-05-06",
       "tags": [
         "6",
@@ -563,7 +549,7 @@
       "title": "Document API pagination contract",
       "description": "Explain limit, page, and total fields.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible. Keep the summary in one line when possible to simplify quick scanning.\nAdd notes about assumptions and unresolved questions directly in the task.\nClarify acceptance criteria with stakeholders before implementation starts.\nCoordinate with QA to prepare a focused regression checklist for this item.",
       "status": "done",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-04-03",
       "tags": [
         "7",
@@ -577,7 +563,7 @@
       "title": "Automate release notes generation",
       "description": "Create changelog from conventional commits.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.",
       "status": "inProgress",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-05-07",
       "tags": [
         "8",
@@ -591,7 +577,7 @@
       "title": "Research offline-first behavior",
       "description": "Evaluate cache persistence approach.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.",
       "status": "todo",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-05-08",
       "tags": [
         "10",
@@ -605,7 +591,7 @@
       "title": "Improve drag and drop affordance",
       "description": "Add clearer visual drop indicators.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task. Keep the summary in one line when possible to simplify quick scanning.\nClarify acceptance criteria with stakeholders before implementation starts.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task.",
       "status": "done",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-04",
       "tags": [
         "9",
@@ -619,7 +605,7 @@
       "title": "Build notifications panel",
       "description": "Show upcoming deadlines and overdue tasks.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.",
       "status": "todo",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-05-09",
       "tags": [
         "1",
@@ -634,7 +620,7 @@
       "title": "Implement audit log endpoint",
       "description": "Record task status transitions.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.",
       "status": "inProgress",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-05-10",
       "tags": [
         "2",
@@ -648,7 +634,7 @@
       "title": "Fix incorrect overdue highlight",
       "description": "Handle local timezone cut-off properly.\nAdd notes about assumptions and unresolved questions directly in the task.\nClarify acceptance criteria with stakeholders before implementation starts. Keep the summary in one line when possible to simplify quick scanning.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task.\nClarify acceptance criteria with stakeholders before implementation starts.\nCoordinate with QA to prepare a focused regression checklist for this item.",
       "status": "done",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-04-05",
       "tags": [
         "3",
@@ -662,7 +648,7 @@
       "title": "Add templates for common tasks",
       "description": "Let users start from predefined forms.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.",
       "status": "todo",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-05-11",
       "tags": [
         "4",
@@ -676,7 +662,7 @@
       "title": "Refactor form validation schema",
       "description": "Extract shared zod validators.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.",
       "status": "inProgress",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-05-12",
       "tags": [
         "5",
@@ -690,7 +676,7 @@
       "title": "Document keyboard navigation",
       "description": "List supported shortcuts and focus rules.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.",
       "status": "done",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-04-06",
       "tags": [
         "7",
@@ -704,7 +690,7 @@
       "title": "Set up preview environment",
       "description": "Deploy every pull request automatically.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.",
       "status": "inProgress",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-05-14",
       "tags": [
         "8",
@@ -718,7 +704,7 @@
       "title": "Polish mobile task details view",
       "description": "Improve spacing and typography on small screens.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.",
       "status": "done",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-07",
       "tags": [
         "9",
@@ -732,7 +718,7 @@
       "title": "Prepare release checklist",
       "description": "Collect all release prerequisites and validate milestones.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.",
       "status": "todo",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-08",
       "tags": [
         "7",
@@ -746,7 +732,7 @@
       "title": "Refine error toast messages",
       "description": "Make failure feedback clearer and actionable.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task. Keep the summary in one line when possible to simplify quick scanning.\nClarify acceptance criteria with stakeholders before implementation starts.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible.",
       "status": "inProgress",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-04-09",
       "tags": [
         "1",
@@ -760,7 +746,7 @@
       "title": "Add audit event for deletes",
       "description": "Track task delete events in backend logs.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.",
       "status": "todo",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-04-10",
       "tags": [
         "2",
@@ -774,7 +760,7 @@
       "title": "Document coding standards",
       "description": "Create a short handbook for code style rules.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.",
       "status": "done",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-04-01",
       "tags": [
         "7",
@@ -788,7 +774,7 @@
       "title": "Improve task card spacing",
       "description": "Align vertical rhythm for metadata rows.\nAdd notes about assumptions and unresolved questions directly in the task.\nClarify acceptance criteria with stakeholders before implementation starts. Keep the summary in one line when possible to simplify quick scanning.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task.\nClarify acceptance criteria with stakeholders before implementation starts.",
       "status": "inProgress",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-11",
       "tags": [
         "1",
@@ -802,7 +788,7 @@
       "title": "Create API smoke script",
       "description": "Run quick endpoint checks before deploy.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.",
       "status": "todo",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-12",
       "tags": [
         "2",
@@ -816,7 +802,7 @@
       "title": "Investigate flaky test suite",
       "description": "Identify unstable tests and root causes.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.",
       "status": "inProgress",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-04-13",
       "tags": [
         "6",
@@ -830,7 +816,7 @@
       "title": "Add keyboard hint tooltip",
       "description": "Show shortcut hints near search input.\nClarify acceptance criteria with stakeholders before implementation starts.\nCoordinate with QA to prepare a focused regression checklist for this item. Keep the summary in one line when possible to simplify quick scanning.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task.\nClarify acceptance criteria with stakeholders before implementation starts.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible.",
       "status": "todo",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-04-14",
       "tags": [
         "9",
@@ -844,7 +830,7 @@
       "title": "Refactor tag reducer",
       "description": "Split normalization and selection helpers.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.",
       "status": "done",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-02",
       "tags": [
         "5",
@@ -857,7 +843,7 @@
       "id": "60",
       "title": "Backfill missing docs links",
       "status": "todo",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-04-15",
       "tags": [
         "7",
@@ -872,7 +858,7 @@
       "title": "Add tag color legend",
       "description": "Display legend for semantic tag groups.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible. Keep the summary in one line when possible to simplify quick scanning.\nAdd notes about assumptions and unresolved questions directly in the task.",
       "status": "inProgress",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-16",
       "tags": [
         "9",
@@ -886,7 +872,7 @@
       "title": "Implement optimistic status update",
       "description": "Update status in UI before server response.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.",
       "status": "todo",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-04-17",
       "tags": [
         "4",
@@ -900,7 +886,7 @@
       "title": "Fix header alignment regression",
       "description": "Correct misplaced controls on narrow width.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.",
       "status": "done",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-03",
       "tags": [
         "3",
@@ -914,7 +900,7 @@
       "title": "Review API timeout strategy",
       "description": "Decide sensible timeout defaults per endpoint.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task. Keep the summary in one line when possible to simplify quick scanning.\nClarify acceptance criteria with stakeholders before implementation starts.\nCoordinate with QA to prepare a focused regression checklist for this item.",
       "status": "inProgress",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-04-18",
       "tags": [
         "2",
@@ -928,7 +914,7 @@
       "title": "Add empty-state illustration",
       "description": "Validate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.",
       "status": "todo",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-04-19",
       "tags": [
         "9",
@@ -942,7 +928,7 @@
       "title": "Migrate status labels to i18n",
       "description": "Move hardcoded labels to translation map.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.",
       "status": "inProgress",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-20",
       "tags": [
         "1",
@@ -956,7 +942,7 @@
       "title": "Add healthcheck to docs",
       "description": "Document endpoint and expected payload.\nAdd notes about assumptions and unresolved questions directly in the task.\nClarify acceptance criteria with stakeholders before implementation starts. Keep the summary in one line when possible to simplify quick scanning.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task.",
       "status": "done",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-04-04",
       "tags": [
         "7",
@@ -970,7 +956,7 @@
       "title": "Optimize list virtualization",
       "description": "Benchmark rendering of long task lists.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.",
       "status": "todo",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-04-21",
       "tags": [
         "1",
@@ -984,7 +970,7 @@
       "title": "Stabilize CI cache keys",
       "description": "Reduce unnecessary dependency reinstalls.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.",
       "status": "inProgress",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-22",
       "tags": [
         "8",
@@ -998,7 +984,7 @@
       "title": "Fix stale breadcrumb title",
       "description": "Update page title after route changes.\nClarify acceptance criteria with stakeholders before implementation starts.\nCoordinate with QA to prepare a focused regression checklist for this item. Keep the summary in one line when possible to simplify quick scanning.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task.\nClarify acceptance criteria with stakeholders before implementation starts.\nCoordinate with QA to prepare a focused regression checklist for this item.",
       "status": "todo",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-23",
       "tags": [
         "3",
@@ -1012,7 +998,7 @@
       "title": "Improve tooltip wording",
       "description": "Shorten overdue tooltip phrasing.\nBreak the work into small deliverables and align dependencies with the team.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.",
       "status": "done",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-04-05",
       "tags": [
         "9",
@@ -1026,7 +1012,7 @@
       "title": "Add release retrospective notes",
       "description": "Capture wins and action items post release.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.",
       "status": "todo",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-04-24",
       "tags": [
         "7",
@@ -1040,7 +1026,7 @@
       "title": "Prepare sprint demo slides",
       "description": "Collect completed stories and prepare demo narration.\nCoordinate with QA to prepare a focused regression checklist for this item.\nTrack risks and blockers in the board so ownership stays visible. Keep the summary in one line when possible to simplify quick scanning. Add notes about assumptions and unresolved questions directly in the task.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task.",
       "status": "todo",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-02",
       "tags": [
         "7",
@@ -1049,14 +1035,14 @@
         "kBmnwgb"
       ],
       "createdAt": "2026-03-31T09:00:00.000Z",
-      "updatedAt": "2026-04-02T08:36:03.248Z"
+      "updatedAt": "2026-04-03T10:42:59.179Z"
     },
     {
       "id": "74",
       "title": "Finalize release checklist",
       "description": "Validate critical pre-release items and owners.\nValidate accessibility for keyboard navigation and screen reader announcements.\nPrepare rollback notes and verify monitoring alerts for the release window.\nKeep implementation details concise, but explicit enough for handover.\nBreak the work into small deliverables and align dependencies with the team.",
       "status": "inProgress",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-04-02",
       "tags": [
         "8",
@@ -1070,7 +1056,7 @@
       "title": "Review onboarding docs",
       "description": "Update screenshots and verify setup steps.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.\nRecord decisions made during implementation for future maintenance.\nDocument edge cases and expected fallback behavior for failed operations.\nReview API contracts and verify response formats against the current schema.\nSync with design on spacing, states, and microcopy consistency.",
       "status": "inProgress",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-02",
       "tags": [
         "7",
@@ -1084,7 +1070,7 @@
       "title": "Run regression smoke tests",
       "description": "Execute smoke scenario set before freeze.\nTrack risks and blockers in the board so ownership stays visible.\nAdd notes about assumptions and unresolved questions directly in the task. Keep the summary in one line when possible to simplify quick scanning.\nClarify acceptance criteria with stakeholders before implementation starts.",
       "status": "inProgress",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-25",
       "tags": [
         "6",
@@ -1098,7 +1084,7 @@
       "title": "Prepare weekly planning notes",
       "description": "Plan the work scope and confirm dependencies with the team.\nPrepare a concise implementation checklist and validate acceptance criteria.\nTrack blockers early and keep progress updates transparent for stakeholders.\nDocument final decisions and handoff notes for follow-up tasks.",
       "status": "todo",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-08",
       "tags": [
         "7",
@@ -1112,7 +1098,7 @@
       "title": "Draft API contract review follow-ups",
       "description": "Plan the work scope and confirm dependencies with the team.\nPrepare a concise implementation checklist and validate acceptance criteria.\nTrack blockers early and keep progress updates transparent for stakeholders.\nDocument final decisions and handoff notes for follow-up tasks.",
       "status": "todo",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-04-08",
       "tags": [
         "2",
@@ -1126,7 +1112,7 @@
       "title": "Organize UX feedback backlog",
       "description": "Plan the work scope and confirm dependencies with the team.\nPrepare a concise implementation checklist and validate acceptance criteria.\nTrack blockers early and keep progress updates transparent for stakeholders.\nDocument final decisions and handoff notes for follow-up tasks.",
       "status": "todo",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-04-08",
       "tags": [
         "9",
@@ -1140,7 +1126,7 @@
       "title": "Validate release communication checklist",
       "description": "Plan the work scope and confirm dependencies with the team.\nPrepare a concise implementation checklist and validate acceptance criteria.\nTrack blockers early and keep progress updates transparent for stakeholders.\nDocument final decisions and handoff notes for follow-up tasks.",
       "status": "todo",
-      "priority": 2,
+      "priority": "medium",
       "deadline": "2026-04-08",
       "tags": [
         "7",
@@ -1153,7 +1139,7 @@
       "title": "testsetsetsetset",
       "description": "setsetsetsetsetsetset",
       "status": "todo",
-      "priority": 1,
+      "priority": "high",
       "deadline": "2026-04-12",
       "tags": [
         "1"
@@ -1166,7 +1152,7 @@
       "title": "Repaint some buttons",
       "description": "Because that is what frontend-developers are supposed to do...",
       "status": "todo",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-04-30",
       "tags": [
         "Wb2VCYZ",
@@ -1181,7 +1167,7 @@
       "title": "Test task to check date",
       "description": "Some desc for this task. I've got no idea what to write down",
       "status": "todo",
-      "priority": 3,
+      "priority": "low",
       "deadline": "2026-08-16",
       "tags": [
         "7"
@@ -1189,6 +1175,18 @@
       "updatedAt": "2026-04-02T09:15:12.555Z",
       "createdAt": "2026-04-02T09:15:12.555Z",
       "id": "oPROu2l"
+    },
+    {
+      "title": "Title",
+      "status": "todo",
+      "priority": "low",
+      "deadline": "2026-04-03",
+      "tags": [
+        "1"
+      ],
+      "updatedAt": "2026-04-03T10:43:03.530Z",
+      "createdAt": "2026-04-03T10:29:33.135Z",
+      "id": "4SL7zoQ"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

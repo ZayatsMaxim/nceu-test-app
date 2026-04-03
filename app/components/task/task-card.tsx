@@ -3,16 +3,20 @@
 import { Card, CardContent, Chip, Stack, Tooltip, Typography } from "@mui/material";
 import AccessAlarmIcon from "@mui/icons-material/AccessAlarm";
 import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
-import { useState } from "react";
 import type { Task } from "@/app/entities/types";
-import StatusChipSelect from "@/app/components/status-chip-select";
-import { useUpdateTaskPriorityMutation, useUpdateTaskStatusMutation } from "@/app/store/api";
-import { useAppAlert } from "@/app/components/alert-provider";
+import StatusChipSelect from "@/app/components/ui/status-chip-select";
+import { useTaskQuickActions } from "@/app/shared/hooks/use-task-quick-actions";
 import {
   PRIORITY_CHIP_SELECT_OPTIONS,
   STATUS_CHIP_SELECT_OPTIONS,
-  statusLabelMap,
-} from "@/app/shared/tasks-list/constants";
+} from "@/app/shared/constants";
+import {
+  checkTaskDeadline,
+  dueTodayCardTooltip,
+  formatDeadlineDate,
+  overdueCardTooltip,
+  wholeDaysSinceDeadlineInstant,
+} from "@/app/shared/lib/task-deadline";
 
 type TaskCardProps = {
   task: Task;
@@ -22,74 +26,20 @@ type TaskCardProps = {
 };
 
 export default function TaskCard({ task, tagNameById = {}, onClick, onTagClick }: TaskCardProps) {
-  const [status, setStatus] = useState<Task["status"]>(task.status);
-  const [priority, setPriority] = useState<Task["priority"]>(task.priority);
-  const [updateTaskStatus, { isLoading: isStatusUpdating }] = useUpdateTaskStatusMutation();
-  const [updateTaskPriority, { isLoading: isPriorityUpdating }] = useUpdateTaskPriorityMutation();
-  const { showAlert } = useAppAlert();
-  
-  const deadlineDate = new Date(task.deadline);
-  const now = new Date();
-  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const deadlineStart = new Date(deadlineDate.getFullYear(), deadlineDate.getMonth(), deadlineDate.getDate());
-  const isOverdue = deadlineStart < todayStart && status !== "done";
-  const isDueToday = deadlineStart.getTime() === todayStart.getTime() && status !== "done";
-  const isDone = status === "done";
-  const overdueDays = isOverdue
-    ? Math.ceil((now.getTime() - deadlineDate.getTime()) / (1000 * 60 * 60 * 24))
-    : 0;
-  const overdueDateLabel = deadlineDate.toLocaleDateString("en-GB");
-  const overdueTooltip = `Task is overdue by ${overdueDays} day(s) since ${overdueDateLabel}`;
-  const dueTodayTooltip = `Deadline for this task is today: ${overdueDateLabel}`;
+  const { handleStatusChange, handlePriorityChange, isStatusUpdating, isPriorityUpdating } =
+    useTaskQuickActions(task);
 
-  const handleStatusChange = async (nextStatus: Task["status"]) => {
-    const prevStatus = status;
-
-    if (nextStatus === prevStatus) {
-      return;
-    }
-
-    setStatus(nextStatus);
-
-    try {
-      await updateTaskStatus({ id: task.id, status: nextStatus }).unwrap();
-      showAlert({
-        type: "success",
-        message: `Status updated to "${statusLabelMap[nextStatus]}".`,
-      });
-    } catch {
-      setStatus(prevStatus);
-      showAlert({
-        type: "error",
-        message: "Failed to update status. Please try again.",
-      });
-    }
-  };
-
-  const handlePriorityChange = async (nextPriorityValue: string) => {
-    const nextPriority = Number(nextPriorityValue) as Task["priority"];
-    const prevPriority = priority;
-
-    if (nextPriority === prevPriority) {
-      return;
-    }
-
-    setPriority(nextPriority);
-
-    try {
-      await updateTaskPriority({ id: task.id, priority: nextPriority }).unwrap();
-      showAlert({
-        type: "success",
-        message: `Priority updated to "${PRIORITY_CHIP_SELECT_OPTIONS.find((option) => option.value === nextPriorityValue)?.label ?? nextPriorityValue}".`,
-      });
-    } catch {
-      setPriority(prevPriority);
-      showAlert({
-        type: "error",
-        message: "Failed to update priority. Please try again.",
-      });
-    }
-  };
+  const {
+    deadlineDate,
+    now,
+    isOverdue,
+    isDueToday,
+    isDone,
+  } = checkTaskDeadline({ deadlineIso: task.deadline, status: task.status });
+  const overdueDateLabel = formatDeadlineDate(deadlineDate);
+  const overdueDays = isOverdue ? wholeDaysSinceDeadlineInstant(deadlineDate, now) : 0;
+  const overdueTooltip = overdueCardTooltip(overdueDays, overdueDateLabel);
+  const dueTodayTooltip = dueTodayCardTooltip(overdueDateLabel);
 
   return (
     <Card
@@ -122,29 +72,52 @@ export default function TaskCard({ task, tagNameById = {}, onClick, onTagClick }
     >
       <CardContent>
         <Stack spacing={1.5}>
-          <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={1}>
-            <Typography variant="h6">{task.title}</Typography>
-            {isOverdue && (
-              <Tooltip title={overdueTooltip} arrow>
-                <WarningAmberRoundedIcon
-                  sx={{
-                    color: "error.main",
-                    fontSize: 30,
-                    cursor: "help",
-                  }}
-                />
-              </Tooltip>
-            )}
-            {isDueToday && (
-              <Tooltip title={dueTodayTooltip} arrow>
-                <AccessAlarmIcon
-                  sx={{
-                    color: "warning.main",
-                    fontSize: 30,
-                    cursor: "help",
-                  }}
-                />
-              </Tooltip>
+          <Stack
+            direction="row"
+            alignItems="center"
+            spacing={1}
+            sx={{ width: "100%", minWidth: 0 }}
+          >
+            <Tooltip title={task.title} arrow enterDelay={400}>
+              <Typography
+                variant="h6"
+                component="div"
+                sx={{
+                  flex: 1,
+                  minWidth: 0,
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {task.title}
+              </Typography>
+            </Tooltip>
+            {(isOverdue || isDueToday) && (
+              <Stack direction="row" spacing={0.5} sx={{ flexShrink: 0 }}>
+                {isOverdue && (
+                  <Tooltip title={overdueTooltip} arrow>
+                    <WarningAmberRoundedIcon
+                      sx={{
+                        color: "error.main",
+                        fontSize: 30,
+                        cursor: "help",
+                      }}
+                    />
+                  </Tooltip>
+                )}
+                {isDueToday && (
+                  <Tooltip title={dueTodayTooltip} arrow>
+                    <AccessAlarmIcon
+                      sx={{
+                        color: "warning.main",
+                        fontSize: 30,
+                        cursor: "help",
+                      }}
+                    />
+                  </Tooltip>
+                )}
+              </Stack>
             )}
           </Stack>
           <Typography
@@ -173,7 +146,7 @@ export default function TaskCard({ task, tagNameById = {}, onClick, onTagClick }
               sx={{ display: "inline-flex", verticalAlign: "middle" }}
             >
               <StatusChipSelect
-                value={status}
+                value={task.status}
                 options={STATUS_CHIP_SELECT_OPTIONS}
                 disabled={isStatusUpdating}
                 onChange={handleStatusChange}
@@ -190,7 +163,7 @@ export default function TaskCard({ task, tagNameById = {}, onClick, onTagClick }
               sx={{ display: "inline-flex", verticalAlign: "middle" }}
             >
               <StatusChipSelect
-                value={String(priority)}
+                value={task.priority}
                 options={PRIORITY_CHIP_SELECT_OPTIONS}
                 disabled={isPriorityUpdating}
                 onChange={handlePriorityChange}
@@ -214,7 +187,7 @@ export default function TaskCard({ task, tagNameById = {}, onClick, onTagClick }
                   label={tagNameById[tag] ?? tag}
                   size="small"
                   color="default"
-                  onClick={(event) => {
+                    onClick={(event) => {
                     event.stopPropagation();
                     onTagClick?.(tagNameById[tag] ?? tag);
                   }}

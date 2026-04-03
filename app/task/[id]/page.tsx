@@ -2,6 +2,7 @@
 
 import {
   Box,
+  Button,
   Card,
   CardContent,
   Chip,
@@ -15,7 +16,6 @@ import {
   IconButton,
   LinearProgress,
   Stack,
-  Skeleton,
   Tooltip,
   Typography,
 } from "@mui/material";
@@ -24,33 +24,38 @@ import AccessAlarmIcon from "@mui/icons-material/AccessAlarm";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
-import { useMemo, useState } from "react";
+import CloudOffIcon from "@mui/icons-material/CloudOff";
+import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import AppBreadcrumbs from "@/app/components/app-breadcrumbs";
-import { useAppAlert } from "@/app/components/alert-provider";
-import StatusChipSelect from "@/app/components/status-chip-select";
+import AppBreadcrumbs from "@/app/components/ui/app-breadcrumbs";
+import { useErrorAlert } from "@/app/shared/hooks/use-error-alert";
+import TaskDetailSkeleton from "@/app/components/task/task-detail-skeleton";
+import { useMutationWithAlert } from "@/app/shared/hooks/use-mutation-with-alert";
+import { useTaskQuickActions } from "@/app/shared/hooks/use-task-quick-actions";
+import StatusChipSelect from "@/app/components/ui/status-chip-select";
 import {
   useGetTagsQuery,
   useGetTaskByIdQuery,
   useDeleteTaskMutation,
-  useUpdateTaskPriorityMutation,
-  useUpdateTaskStatusMutation,
 } from "@/app/store/api";
-import type { TaskPriority, TaskStatus } from "@/app/entities/types";
 import {
   PRIORITY_CHIP_SELECT_OPTIONS,
   STATUS_CHIP_SELECT_OPTIONS,
-  statusLabelMap,
-} from "@/app/shared/tasks-list/constants";
+} from "@/app/shared/constants";
+import {
+  checkTaskDeadline,
+  formatDeadlineDate,
+  getDeadlineDeltaLabel,
+} from "@/app/shared/lib/task-deadline";
+import { TASK_MUTATION_MESSAGES } from "@/app/shared/constants";
+import { useTagNameMap } from "@/app/shared/hooks/use-tag-name-map";
 
 export default function TaskDetailPage() {
   const params = useParams();
   const id = typeof params.id === "string" ? params.id : params.id?.[0];
   const router = useRouter();
-  const { showAlert } = useAppAlert();
+  const runWithAlert = useMutationWithAlert();
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [updateTaskStatus, { isLoading: isStatusUpdating }] = useUpdateTaskStatusMutation();
-  const [updateTaskPriority, { isLoading: isPriorityUpdating }] = useUpdateTaskPriorityMutation();
   const [deleteTask, { isLoading: isDeletingTask }] = useDeleteTaskMutation();
   const {
     data: task,
@@ -69,110 +74,35 @@ export default function TaskDetailPage() {
     (isTaskFetching && !isTaskLoading) || (isTagsFetching && !isTagsLoading);
   const hasError = isTaskError || isTagsError;
 
-  const tagNameById = useMemo(
-    () =>
-      tags.reduce<Record<string, string>>((acc, tag) => {
-        acc[tag.id] = tag.name;
-        return acc;
-      }, {}),
-    [tags]
-  );
+  useErrorAlert(hasError, "Failed to load task details. Please try again.");
 
-  const deadlineDate = task ? new Date(task.deadline) : null;
-  const now = new Date();
-  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const deadlineStart = deadlineDate
-    ? new Date(deadlineDate.getFullYear(), deadlineDate.getMonth(), deadlineDate.getDate())
+  const tagNameById = useTagNameMap(tags);
+
+  const { handleStatusChange, handlePriorityChange, isStatusUpdating, isPriorityUpdating } =
+    useTaskQuickActions(task);
+
+  const deadlineUi = task ? checkTaskDeadline({ deadlineIso: task.deadline, status: task.status }) : null;
+  const isOverdue = deadlineUi?.isOverdue ?? false;
+  const isDueToday = deadlineUi?.isDueToday ?? false;
+  const overdueDateLabel = deadlineUi ? formatDeadlineDate(deadlineUi.deadlineDate) : "-";
+  const deadlineDeltaLabel = deadlineUi
+    ? getDeadlineDeltaLabel(deadlineUi.deadlineStart, deadlineUi.todayStart, deadlineUi.status)
     : null;
-  const effectiveStatus = task?.status;
-  const isOverdue = Boolean(deadlineStart && deadlineStart < todayStart && effectiveStatus !== "done");
-  const isDueToday = Boolean(
-    deadlineStart && deadlineStart.getTime() === todayStart.getTime() && effectiveStatus !== "done"
-  );
-  const overdueDateLabel = deadlineDate ? deadlineDate.toLocaleDateString("en-GB") : "-";
-  const deadlineDeltaLabel = deadlineStart && effectiveStatus !== "done"
-    ? (() => {
-        const diffDays = Math.ceil((deadlineStart.getTime() - todayStart.getTime()) / (1000 * 60 * 60 * 24));
-        if (diffDays > 0) {
-          return `${diffDays} day(s) left`;
-        }
-        if (diffDays < 0) {
-          return `${Math.abs(diffDays)} day(s) overdue`;
-        }
-        return "due today";
-      })()
-    : null;
-
-  const handleStatusChange = async (nextStatus: TaskStatus) => {
-    if (!task) {
-      return;
-    }
-
-    const prevStatus = task.status;
-
-    if (nextStatus === prevStatus) {
-      return;
-    }
-
-    try {
-      await updateTaskStatus({ id: task.id, status: nextStatus }).unwrap();
-      showAlert({
-        type: "success",
-        message: `Status updated to "${statusLabelMap[nextStatus]}".`,
-      });
-    } catch {
-      showAlert({
-        type: "error",
-        message: "Failed to update status. Please try again.",
-      });
-    }
-  };
-
-  const handlePriorityChange = async (nextPriorityValue: string) => {
-    if (!task) {
-      return;
-    }
-
-    const nextPriority = Number(nextPriorityValue) as TaskPriority;
-    const prevPriority = task.priority;
-
-    if (nextPriority === prevPriority) {
-      return;
-    }
-
-    try {
-      await updateTaskPriority({ id: task.id, priority: nextPriority }).unwrap();
-      showAlert({
-        type: "success",
-        message: `Priority updated to "${PRIORITY_CHIP_SELECT_OPTIONS.find((option) => option.value === nextPriorityValue)?.label ?? nextPriorityValue}".`,
-      });
-    } catch {
-      showAlert({
-        type: "error",
-        message: "Failed to update priority. Please try again.",
-      });
-    }
-  };
 
   const handleDeleteTask = async () => {
     if (!task) {
       return;
     }
 
-    try {
-      await deleteTask({ id: task.id }).unwrap();
-      showAlert({
-        type: "success",
-        message: "Task deleted successfully.",
-      });
-      setIsDeleteDialogOpen(false);
-      router.push("/");
-    } catch {
-      showAlert({
-        type: "error",
-        message: "Failed to delete task. Please try again.",
-      });
-    }
+    await runWithAlert({
+      execute: () => deleteTask({ id: task.id }).unwrap(),
+      successMessage: "Task deleted successfully.",
+      errorMessage: TASK_MUTATION_MESSAGES.deleteError,
+      onSuccess: () => {
+        setIsDeleteDialogOpen(false);
+        router.push("/");
+      },
+    });
   };
 
   return (
@@ -201,32 +131,38 @@ export default function TaskDetailPage() {
       )}
 
       {hasError ? (
-        <Box sx={{ mt: 2 }}>
-          <Typography color="error" sx={{ mb: 2 }}>
-            Failed to load task details.
+        <Stack alignItems="center" justifyContent="center" sx={{ minHeight: "60vh" }}>
+          <CloudOffIcon sx={{ fontSize: 96, color: "grey.400", mb: 2 }} />
+          <Typography variant="h6" color="text.secondary">
+            Failed to load task details
           </Typography>
-          <Tooltip title="Back to tasks" arrow>
-            <IconButton
-              aria-label="Back to tasks"
-              onClick={() => router.push("/")}
-              sx={{ color: "grey.800" }}
-            >
-              <ArrowBackIcon />
-            </IconButton>
-          </Tooltip>
-        </Box>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            Please check your connection and try again.
+          </Typography>
+          <Button
+            variant="contained"
+            endIcon={<ArrowBackIcon />}
+            onClick={() => router.push("/")}
+            sx={{
+              bgcolor: "grey.500",
+              color: "#fff",
+              textTransform: "none",
+              "&:hover": { bgcolor: "grey.600" },
+            }}
+          >
+            Back to tasks
+          </Button>
+        </Stack>
       ) : !task && !isTaskLoading && !isTaskFetching ? (
         <Box sx={{ mt: 2 }}>
           <Typography sx={{ mb: 2 }}>Task not found.</Typography>
-          <Tooltip title="Back to tasks" arrow>
-            <IconButton
-              aria-label="Back to tasks"
-              onClick={() => router.push("/")}
-              sx={{ color: "grey.800" }}
-            >
-              <ArrowBackIcon />
-            </IconButton>
-          </Tooltip>
+          <Button
+            startIcon={<ArrowBackIcon />}
+            onClick={() => router.push("/")}
+            sx={{ color: "grey.800", textTransform: "none" }}
+          >
+            Back to tasks
+          </Button>
         </Box>
       ) : (
         <Box sx={{ mt: 2, position: "relative", minHeight: "60vh" }}>
@@ -241,66 +177,11 @@ export default function TaskDetailPage() {
                 pointerEvents: "none",
                 width: "100%",
                 minHeight: "100%",
-                pt: 2,
                 boxSizing: "border-box",
               }}
             >
-            <Stack
-              direction={{ xs: "column", sm: "row" }}
-              alignItems={{ xs: "flex-start", sm: "center" }}
-              justifyContent="space-between"
-              spacing={2}
-              sx={{ mb: 2 }}
-            >
-              <Stack spacing={1}>
-                <Skeleton variant="text" width="45%" height={44} />
-                <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-                  <Skeleton
-                    variant="rectangular"
-                    width={120}
-                    height={24}
-                    sx={{ borderRadius: 12 }}
-                  />
-                  <Skeleton
-                    variant="rectangular"
-                    width={170}
-                    height={24}
-                    sx={{ borderRadius: 12 }}
-                  />
-                </Stack>
-              </Stack>
-
-              <Stack direction="row" spacing={1}>
-                <Skeleton variant="circular" width={40} height={40} />
-                <Skeleton variant="circular" width={40} height={40} />
-                <Skeleton variant="circular" width={40} height={40} />
-              </Stack>
-            </Stack>
-
-            <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
-              <Card sx={{ flex: 2 }}>
-                <CardContent>
-                  <Skeleton variant="text" width="35%" height={18} />
-                  <Skeleton variant="text" width="100%" height={24} sx={{ mt: 1 }} />
-                  <Skeleton variant="text" width="95%" height={24} sx={{ mt: 0.5 }} />
-                  <Skeleton variant="text" width="72%" height={24} sx={{ mt: 0.5 }} />
-                  <Divider sx={{ my: 2 }} />
-                  <Skeleton variant="text" width="60%" height={18} />
-                  <Skeleton variant="text" width="55%" height={18} sx={{ mt: 1 }} />
-                </CardContent>
-              </Card>
-
-              <Card sx={{ flex: 1 }}>
-                <CardContent>
-                  <Stack spacing={1.5}>
-                    <Skeleton variant="text" width="85%" height={22} />
-                    <Skeleton variant="text" width="80%" height={22} />
-                    <Skeleton variant="text" width="75%" height={22} />
-                  </Stack>
-                </CardContent>
-              </Card>
-            </Stack>
-          </Box>
+              <TaskDetailSkeleton />
+            </Box>
           </Fade>
 
           {/* Content only after initial data (task + tags); Fade animates first paint */}
@@ -314,14 +195,14 @@ export default function TaskDetailPage() {
               >
               <Stack
                 direction={{ xs: "column", sm: "row" }}
-                alignItems={{ xs: "flex-start", sm: "center" }}
+                alignItems="flex-start"
                 justifyContent="space-between"
                 spacing={2}
                 sx={{ mt: 2, mb: 2 }}
               >
                 <Stack spacing={1}>
                   <Typography variant="h4">{task.title}</Typography>
-                  <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
+                  <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap sx={{ minHeight: 24 }}>
                     {isOverdue && <Chip label="Overdue" color="error" size="small" />}
                     {isDueToday && <Chip label="Deadline is today" color="warning" size="small" />}
                   </Stack>
@@ -393,7 +274,7 @@ export default function TaskDetailPage() {
                       <Typography variant="body2" component="div">
                         <strong>Priority:</strong>{" "}
                         <StatusChipSelect
-                          value={String(task.priority)}
+                          value={task.priority}
                           options={PRIORITY_CHIP_SELECT_OPTIONS}
                           disabled={isPriorityUpdating}
                           onChange={handlePriorityChange}
@@ -454,21 +335,24 @@ export default function TaskDetailPage() {
           </Typography>
         </DialogContent>
         <DialogActions>
-          <IconButton
-            aria-label="Cancel delete task"
+          <Button
+            startIcon={<ArrowBackIcon />}
             onClick={() => setIsDeleteDialogOpen(false)}
             disabled={isDeletingTask}
+            sx={{ color: "grey.800", textTransform: "none" }}
           >
-            <ArrowBackIcon />
-          </IconButton>
-          <IconButton
-            aria-label="Confirm delete task"
+            Cancel
+          </Button>
+          <Button
+            variant="contained"
+            startIcon={<DeleteIcon />}
             color="error"
             onClick={handleDeleteTask}
             disabled={isDeletingTask}
+            sx={{ textTransform: "none" }}
           >
-            <DeleteIcon />
-          </IconButton>
+            Delete
+          </Button>
         </DialogActions>
       </Dialog>
     </Container>

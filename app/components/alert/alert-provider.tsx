@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
-import AppAlert, { type AppAlertType } from "@/app/components/app-alert";
+import AppAlert, { type AppAlertType } from "@/app/components/alert/app-alert";
 
 type AlertState = {
   open: boolean;

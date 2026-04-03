@@ -14,6 +14,7 @@ import {
   MenuItem,
   Pagination,
   Select,
+  Stack,
   TextField,
   Tooltip,
   Typography,
@@ -24,165 +25,80 @@ import AddIcon from "@mui/icons-material/Add";
 import SearchIcon from "@mui/icons-material/Search";
 import SortIcon from "@mui/icons-material/Sort";
 import FilterAltOffIcon from "@mui/icons-material/FilterAltOff";
-import { useEffect, useMemo, useRef, useState } from "react";
+import CloudOffIcon from "@mui/icons-material/CloudOff";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import AppBreadcrumbs from "@/app/components/app-breadcrumbs";
-import TaskCard from "@/app/components/task-card";
-import { useAppAlert } from "@/app/components/alert-provider";
+import AppBreadcrumbs from "@/app/components/ui/app-breadcrumbs";
+import TaskCard from "@/app/components/task/task-card";
+import { useErrorAlert } from "@/app/shared/hooks/use-error-alert";
 import { useGetTagsQuery, useGetTasksQuery } from "@/app/store/api";
-import type { TaskPriority, TaskStatus } from "@/app/entities/types";
-import {
-  FILTERS_COOKIE_KEY,
-  PRIORITY_OPTIONS,
-  SORT_COOKIE_KEY,
-  STATUS_OPTIONS,
-  TASK_LIST_PAGE_SIZE,
-  priorityLabelMap,
-  statusLabelMap,
-} from "@/app/shared/tasks-list/constants";
-import { getInitialFilterValues, getInitialSortValue, setCookieValue } from "@/app/shared/tasks-list/cookies";
+import { priorityLabelMap, statusLabelMap, PRIORITY_OPTIONS, STATUS_OPTIONS } from "@/app/shared/constants";
+import { useTaskFilters } from "@/app/shared/hooks/use-task-filters";
+import { useTaskSort } from "@/app/shared/hooks/use-task-sort";
+import { useTagNameMap } from "@/app/shared/hooks/use-tag-name-map";
 
 export default function TaskListPage() {
-  const initialFilters = useMemo(() => getInitialFilterValues(), []);
-  const { showAlert } = useAppAlert();
-  const hadLoadErrorRef = useRef(false);
-  const [page, setPage] = useState(1);
-  const [sortValue, setSortValue] = useState<string>(getInitialSortValue);
+  const router = useRouter();
+  const filters = useTaskFilters();
+  const sort = useTaskSort();
   const [sortMenuAnchorEl, setSortMenuAnchorEl] = useState<null | HTMLElement>(null);
   const [filterMenuAnchorEl, setFilterMenuAnchorEl] = useState<null | HTMLElement>(null);
-  const [selectedStatuses, setSelectedStatuses] = useState<TaskStatus[]>(initialFilters.statuses);
-  const [selectedPriorities, setSelectedPriorities] = useState<TaskPriority[]>(initialFilters.priorities);
-  const [selectedTags, setSelectedTags] = useState<string[]>(initialFilters.tags);
-  const [searchValue, setSearchValue] = useState(initialFilters.search);
-  const [debouncedSearchValue, setDebouncedSearchValue] = useState(initialFilters.search);
-  const pageSize = TASK_LIST_PAGE_SIZE;
-  const router = useRouter();
-  const [sortBy, sortOrder] = sortValue.split("_") as ["createdAt" | "deadline" | "priority", "asc" | "desc"];
+
   const {
     data: tags = [],
     isLoading: isTagsLoading,
     isFetching: isTagsFetching,
     isError: isTagsError,
   } = useGetTagsQuery();
-  const selectedTagIds = useMemo(() => {
-    if (selectedTags.length === 0) {
-      return [];
-    }
 
-    const normalizedInput = selectedTags.map((tag) => tag.trim().toLowerCase());
-    const ids = tags
-      .filter(
-        (tag) =>
-          normalizedInput.includes(tag.id.toLowerCase()) ||
-          normalizedInput.includes(tag.name.toLowerCase())
-      )
-      .map((tag) => tag.id);
-
-    return ids.length > 0 ? ids : ["__no_match__"];
-  }, [selectedTags, tags]);
-
-  const selectedTagOptions = useMemo(() => {
-    const normalized = selectedTags.map((t) => t.trim().toLowerCase());
-    return tags.filter(
+  const { selectedTagIds, selectedTagOptions } = useMemo(() => {
+    const normalizedInput = filters.selectedTags.map((tag) => tag.trim().toLowerCase());
+    const matched = tags.filter(
       (tag) =>
-        normalized.includes(tag.id.toLowerCase()) || normalized.includes(tag.name.toLowerCase())
+        normalizedInput.includes(tag.id.toLowerCase()) ||
+        normalizedInput.includes(tag.name.toLowerCase()),
     );
-  }, [selectedTags, tags]);
+
+    const selectedTagOptions = matched;
+    const selectedTagIds =
+      filters.selectedTags.length === 0
+        ? []
+        : matched.length > 0
+          ? matched.map((tag) => tag.id)
+          : ["__no_match__"];
+
+    return { selectedTagIds, selectedTagOptions };
+  }, [filters.selectedTags, tags]);
+
   const {
     data: tasksResponse,
     isLoading,
     isFetching: isTasksFetching,
     isError,
   } = useGetTasksQuery({
-    page,
-    limit: pageSize,
-    sortBy,
-    sortOrder,
-    statuses: selectedStatuses,
-    priorities: selectedPriorities,
+    page: filters.page,
+    limit: filters.pageSize,
+    sortBy: sort.sortBy,
+    sortOrder: sort.sortOrder,
+    statuses: filters.selectedStatuses,
+    priorities: filters.selectedPriorities,
     tags: selectedTagIds,
-    search: debouncedSearchValue,
+    search: filters.debouncedSearch,
   });
+
   const tasks = tasksResponse?.items ?? [];
   const total = tasksResponse?.total ?? 0;
-  const totalPages = Math.max(1, Math.ceil(total / pageSize));
-  const tagNameById = useMemo(
-    () =>
-      tags.reduce<Record<string, string>>((acc, tag) => {
-        acc[tag.id] = tag.name;
-        return acc;
-      }, {}),
-    [tags]
-  );
+  const totalPages = Math.max(1, Math.ceil(total / filters.pageSize));
+  const safePage = Math.min(filters.page, totalPages);
+  const tagNameById = useTagNameMap(tags);
+
   const isInitialLoading = isLoading || isTagsLoading;
   const isRefetching = isTasksFetching || isTagsFetching;
   const hasError = isError || isTagsError;
   const isSortMenuOpen = Boolean(sortMenuAnchorEl);
   const isFilterMenuOpen = Boolean(filterMenuAnchorEl);
 
-  useEffect(() => {
-    if (hasError && !hadLoadErrorRef.current) {
-      showAlert({
-        type: "error",
-        message: "Failed to load tasks data. Please try again.",
-      });
-      hadLoadErrorRef.current = true;
-    }
-
-    if (!hasError) {
-      hadLoadErrorRef.current = false;
-    }
-  }, [hasError, showAlert]);
-
-  useEffect(() => {
-    setCookieValue(SORT_COOKIE_KEY, sortValue);
-  }, [sortValue]);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setDebouncedSearchValue(searchValue);
-    }, 400);
-
-    return () => window.clearTimeout(timer);
-  }, [searchValue]);
-
-  useEffect(() => {
-    setCookieValue(
-      FILTERS_COOKIE_KEY,
-      JSON.stringify({
-        statuses: selectedStatuses,
-        priorities: selectedPriorities,
-        tags: selectedTags,
-        search: searchValue,
-      })
-    );
-  }, [searchValue, selectedPriorities, selectedStatuses, selectedTags]);
-
-  const toggleStatus = (status: TaskStatus) => {
-    setSelectedStatuses((prev) =>
-      prev.includes(status) ? prev.filter((item) => item !== status) : [...prev, status]
-    );
-    setPage(1);
-  };
-
-  const togglePriority = (priority: TaskPriority) => {
-    setSelectedPriorities((prev) =>
-      prev.includes(priority) ? prev.filter((item) => item !== priority) : [...prev, priority]
-    );
-    setPage(1);
-  };
-
-  const resetFilters = () => {
-    setSelectedStatuses([...STATUS_OPTIONS]);
-    setSelectedPriorities([...PRIORITY_OPTIONS]);
-    setSelectedTags([]);
-    setPage(1);
-  };
-
-  const addTagFilterByChip = (tag: string) => {
-    setSelectedTags((prev) => (prev.includes(tag) ? prev : [...prev, tag]));
-    setPage(1);
-  };
+  useErrorAlert(hasError, "Failed to load tasks data. Please try again.");
 
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>
@@ -217,12 +133,12 @@ export default function TaskListPage() {
           <Box sx={{ minWidth: 330, display: "flex", justifyContent: "flex-end" }}>
             {!isInitialLoading && !hasError && totalPages > 1 && (
               <Pagination
-                page={page}
+                page={safePage}
                 count={totalPages}
                 color="primary"
                 siblingCount={1}
                 boundaryCount={1}
-                onChange={(_, value) => setPage(value)}
+                onChange={(_, value) => filters.setPage(value)}
                 sx={{
                   "& .MuiPaginationItem-root.Mui-selected": {
                     bgcolor: "grey.400",
@@ -258,18 +174,16 @@ export default function TaskListPage() {
                   </Typography>
                   <FormControl size="small" fullWidth>
                     <Select
-                      value={sortValue}
+                      value={sort.sortValue}
                       onChange={(event) => {
-                        setSortValue(event.target.value);
-                        setPage(1);
+                        sort.setSortValue(event.target.value);
+                        filters.setPage(1);
                       }}
                     >
                       <MenuItem value="createdAt_desc">Created date: newest first</MenuItem>
                       <MenuItem value="createdAt_asc">Created date: oldest first</MenuItem>
                       <MenuItem value="deadline_asc">Deadline: closest first</MenuItem>
                       <MenuItem value="deadline_desc">Deadline: farthest first</MenuItem>
-                      <MenuItem value="priority_asc">Priority: high to low</MenuItem>
-                      <MenuItem value="priority_desc">Priority: low to high</MenuItem>
                     </Select>
                   </FormControl>
                 </Box>
@@ -304,7 +218,7 @@ export default function TaskListPage() {
                         aria-label="Reset filters"
                         size="small"
                         onClick={() => {
-                          resetFilters();
+                          filters.resetFilters();
                         }}
                       >
                         <FilterAltOffIcon fontSize="small" />
@@ -316,8 +230,8 @@ export default function TaskListPage() {
                       <Button
                         key={status}
                         size="small"
-                        variant={selectedStatuses.includes(status) ? "contained" : "outlined"}
-                        onClick={() => toggleStatus(status)}
+                        variant={filters.selectedStatuses.includes(status) ? "contained" : "outlined"}
+                        onClick={() => filters.toggleStatus(status)}
                       >
                         {statusLabelMap[status]}
                       </Button>
@@ -332,8 +246,8 @@ export default function TaskListPage() {
                       <Button
                         key={priority}
                         size="small"
-                        variant={selectedPriorities.includes(priority) ? "contained" : "outlined"}
-                        onClick={() => togglePriority(priority)}
+                        variant={filters.selectedPriorities.includes(priority) ? "contained" : "outlined"}
+                        onClick={() => filters.togglePriority(priority)}
                       >
                         {priorityLabelMap[priority]}
                       </Button>
@@ -354,8 +268,8 @@ export default function TaskListPage() {
                     isOptionEqualToValue={(opt, val) => opt.id === val.id}
                     onChange={(_event, newValue) => {
                       const next = newValue.map((t) => t.name);
-                      setSelectedTags(Array.from(new Set(next)));
-                      setPage(1);
+                      filters.setSelectedTags(Array.from(new Set(next)));
+                      filters.setPage(1);
                     }}
                     renderInput={(params) => (
                       <TextField
@@ -377,10 +291,10 @@ export default function TaskListPage() {
           fullWidth
           size="small"
           placeholder="Search tasks by name..."
-          value={searchValue}
+          value={filters.searchValue}
           onChange={(event) => {
-            setSearchValue(event.target.value);
-            setPage(1);
+            filters.setSearchValue(event.target.value);
+            filters.setPage(1);
           }}
           InputProps={{
             startAdornment: (
@@ -388,15 +302,15 @@ export default function TaskListPage() {
                 <SearchIcon fontSize="small" />
               </InputAdornment>
             ),
-            endAdornment: searchValue ? (
+            endAdornment: filters.searchValue ? (
               <InputAdornment position="end">
                 <IconButton
                   aria-label="Clear search query"
                   edge="end"
                   size="small"
                   onClick={() => {
-                    setSearchValue("");
-                    setPage(1);
+                    filters.setSearchValue("");
+                    filters.setPage(1);
                   }}
                 >
                   <CloseIcon fontSize="small" />
@@ -425,7 +339,15 @@ export default function TaskListPage() {
       {isInitialLoading ? (
         <Box sx={{ minHeight: "60vh" }} />
       ) : hasError ? (
-        <Typography color="error">Failed to load tasks.</Typography>
+        <Stack alignItems="center" justifyContent="center" sx={{ minHeight: "60vh" }}>
+          <CloudOffIcon sx={{ fontSize: 96, color: "grey.400", mb: 2 }} />
+          <Typography variant="h6" color="text.secondary">
+            Failed to load tasks
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            Please check your connection and try again.
+          </Typography>
+        </Stack>
       ) : tasks.length === 0 ? (
         <Typography>No tasks found.</Typography>
       ) : (
@@ -448,7 +370,7 @@ export default function TaskListPage() {
               task={task}
               tagNameById={tagNameById}
               onClick={() => router.push(`/task/${task.id}`)}
-              onTagClick={addTagFilterByChip}
+              onTagClick={filters.addTagFilter}
             />
           ))}
         </Box>

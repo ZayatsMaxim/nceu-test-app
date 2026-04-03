@@ -4,7 +4,7 @@ import type { Task, Tag, TaskPriority, TaskStatus } from "@/app/entities/types";
 export type GetTasksParams = {
   page: number;
   limit: number;
-  sortBy?: "createdAt" | "deadline" | "priority";
+  sortBy?: "createdAt" | "deadline";
   sortOrder?: "asc" | "desc";
   statuses?: TaskStatus[];
   priorities?: TaskPriority[];
@@ -48,11 +48,11 @@ export type UpdateTaskPayload = {
   updatedAt: string;
 };
 
-const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
 export const api = createApi({
   reducerPath: "api",
-  baseQuery: fetchBaseQuery({ baseUrl: "http://localhost:3001" }),
+  baseQuery: fetchBaseQuery({ baseUrl: API_BASE_URL }),
   tagTypes: ["Task", "Tag"],
   endpoints: (builder) => ({
     getTasks: builder.query<PaginatedTasks, GetTasksParams>({
@@ -66,10 +66,8 @@ export const api = createApi({
         }
         statuses.forEach((status) => searchParams.append("status", status));
         priorities.forEach((priority) => searchParams.append("priority", String(priority)));
-        if (tags.length > 0) {
-          const andRegex = tags.map((tagId) => `(?=.*${escapeRegex(tagId)})`).join("") + ".*";
-          searchParams.set("tags_like", andRegex);
-        }
+        // json-server: each `tags_like` is a separate RegExp match on `tags` stringified; multiple params combine with OR.
+        tags.forEach((tagId) => searchParams.append("tags_like", tagId));
         if (search && search.trim()) {
           searchParams.set("title_like", search.trim());
         }
@@ -102,7 +100,7 @@ export const api = createApi({
       query: ({ id, status }) => ({
         url: `/tasks/${id}`,
         method: "PATCH",
-        body: { status },
+        body: { status, updatedAt: new Date().toISOString() },
       }),
       invalidatesTags: (_result, _error, { id }) => [
         { type: "Task", id },
@@ -113,7 +111,7 @@ export const api = createApi({
       query: ({ id, priority }) => ({
         url: `/tasks/${id}`,
         method: "PATCH",
-        body: { priority },
+        body: { priority, updatedAt: new Date().toISOString() },
       }),
       invalidatesTags: (_result, _error, { id }) => [
         { type: "Task", id },

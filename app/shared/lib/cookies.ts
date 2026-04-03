@@ -1,10 +1,11 @@
 import {
   FILTERS_COOKIE_KEY,
+  PAGE_COOKIE_KEY,
   PRIORITY_OPTIONS,
   SORT_COOKIE_KEY,
   SORT_OPTIONS,
   STATUS_OPTIONS,
-} from "@/app/shared/tasks-list/constants";
+} from "@/app/shared/constants";
 import type { TaskPriority, TaskStatus } from "@/app/entities/types";
 
 export const getCookieValue = (name: string): string | null => {
@@ -32,6 +33,16 @@ export const getInitialSortValue = () => {
   }
 
   return SORT_OPTIONS.includes(fromCookie as (typeof SORT_OPTIONS)[number]) ? fromCookie : "deadline_asc";
+};
+
+export const getInitialPageValue = (): number => {
+  const fromCookie = getCookieValue(PAGE_COOKIE_KEY);
+  if (!fromCookie) {
+    return 1;
+  }
+
+  const parsed = Number(fromCookie);
+  return Number.isFinite(parsed) && parsed >= 1 ? Math.floor(parsed) : 1;
 };
 
 export const getInitialFilterValues = () => {
